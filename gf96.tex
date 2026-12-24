@@ -1,0 +1,1153 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cp}[1]{\clip(-60,-60)rectangle(60,60) #1--cycle;}
+\tikzset{eo/.style={even odd rule},body/.style={line width=0.25pt,line cap=round,line join=round},lb/.style={circle,fill=white,inner sep=0.5pt,font=\tiny}}
+
+\title{Convex bodies that two hands cannot take apart: eight suffice, five do not}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Snoeyink and Stolfi (1994) built 30 convex bodies in space, with disjoint interiors, that two hands cannot take apart: however the bodies are divided into two groups, neither group can move as a rigid body against the other. Abrahamsen and Halperin asked whether fewer than 30 convex bodies can do this. We show that eight can, and so can every larger number. The eight bodies are polytopes cut out by 28 planes with integer coefficients of absolute value at most 20. For each of the 127 divisions into two groups we give an exact certificate, a system of balanced contact forces, which excludes infinitesimal and finite rigid motions. For larger numbers we cut thin slices off one body of a symmetric configuration of nine. Conversely, Snoeyink and Stolfi proved that among five convex bodies one can always be translated to infinity. We give a short proof by hand of this theorem. So the least number of convex bodies that two hands cannot take apart is 6, 7 or 8. We also show that among six bodies with the rotational symmetry of the regular tetrahedron one can always move alone, and that it is essential that the bodies may touch.
+\end{abstract}
+
+\noindent\textbf{Keywords:} interlocking convex bodies, assembly with two hands, immobilization, rigid motions, polytopes.
+
+\noindent\textbf{MSC 2020:} 52C25 (primary); 52A15, 52B10, 70B15 (secondary).
+
+\section{Introduction}
+
+Some wooden puzzles cannot be opened by pulling out one piece, but come apart when two groups of pieces, one in each hand, are moved against each other. Are there objects for which this fails as well, for every choice of the two groups? With hooks or holes this is easy. We ask it for convex pieces.
+
+A \emph{body} is a compact convex set in $\R^3$ with interior points. A \emph{configuration} is a finite set of at least two bodies with pairwise disjoint interiors; bodies may touch, that is, have common points. A \emph{split} of a configuration is a partition of its bodies into two non-empty groups $S$ and $T$. Two hands take the configuration apart if, for some split, the group $S$ can be moved arbitrarily far from $T$, where each group moves as one rigid body and interiors stay disjoint.
+
+In the plane two hands always suffice, and one of them needs to hold only one piece \cite[Section~5]{AH26}. In space this is false. Snoeyink and Stolfi \cite{SS94} disproved a conjecture of Natarajan \cite{Na88} (as quoted in \cite{SS94}) with six tetrahedra that two hands cannot take apart by translations, and they constructed 30 congruent sticks that two hands cannot take apart by any rigid motions. Abrahamsen and Halperin \cite[Section~5]{AH26} ask for a configuration with ``fewer than 30 convex objects that cannot be taken apart by two hands''. In their question the objects may touch and the motions are infinitesimal translations and rotations \cite[Section~7]{AH26}. We answer it with eight bodies.
+
+\subsection*{Results}
+
+Our proofs that nothing moves use balanced contact forces. Let $(S,T)$ be a split. A \emph{contact} of the split consists of a body $a\in S$, a body $b\in T$, a plane that separates $a$ from $b$, and a point $p$ of this plane, the \emph{mark}, that is the centre of a disc of the plane contained in both $a$ and $b$. We write $N$ for a normal of the plane that points out of $a$.
+
+\begin{definition}\label{def:lock}
+A \emph{certificate} of the split $(S,T)$ is a finite set of contacts with marks $p_k$, normals $N_k$ and weights $w_k>0$ such that
+\[
+\sum_k w_kN_k=0,\qquad \sum_k w_k\,p_k\times N_k=0,\qquad\text{and the $N_k$ span $\R^3$.}
+\]
+A \emph{lock} is a configuration in which every split has a certificate.
+\end{definition}
+
+One may read $w_kN_k$ as a force at $p_k$. The conditions say that the forces and their moments balance. The length of the normals does not matter, since the weights can be rescaled; in the examples the normals are integer vectors. A \emph{first-order motion} of $S$ against $T$ is a pair $(v,u)\ne(0,0)$ of vectors such that $N\cdot(v+u\times q)\le0$ whenever a body $a\in S$ and a body $b\in T$ share a disc, $N$ is the normal of its plane out of $a$, and $q$ is a common point of $a$ and $b$. This says that the velocities $v+u\times q$ of a rigid motion of $S$ do not push $S$ into $T$ where the two groups touch along a disc. If a split has a certificate, then $S$ has no first-order motion against $T$, and it has no finite one either: every placement of $S$ close to the given one, but different from it, overlaps $T$ (Proposition~\ref{prop:isolate}). So in a lock no split can even begin to move, and it does not help the two hands to regroup. For finite motions the converse is false: a split can be immobile although it has a first-order motion and no certificate (Example~\ref{ex:prism}).
+
+\begin{mainthm}\label{thm:A}
+There is a lock of eight convex polytopes. They are cut out by the $28$ planes of Table~\ref{tab:planes}, one for each pair of bodies. In particular eight convex bodies suffice in the question of Abrahamsen and Halperin.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:B}
+For every $n\ge8$ there is a lock of $n$ convex bodies.
+\end{mainthm}
+
+For a single body $X$ of a configuration, a \emph{force balance} is a finite set of contacts of the split of $X$ against the other bodies, with weights $w_k>0$, such that $\sum w_kN_k=0$ and the $N_k$ span $\R^3$. This is a certificate without the condition on the moments.
+
+\begin{mainthm}\label{thm:C}
+\begin{enumerate}
+\item[(a)] In a configuration of five bodies at least one body has no force balance. In particular there is no lock of five bodies.
+\item[(b)] \textup{(Snoeyink and Stolfi \cite[Theorem~7]{SS94})} Some member of every configuration of five convex objects with non-empty, pairwise disjoint interiors can be translated to infinity.
+\end{enumerate}
+\end{mainthm}
+
+Every member of a configuration of at most four convex objects can be translated to infinity \cite[Corollary~6]{SS94}. Together with Theorems~\ref{thm:A} and~\ref{thm:C} this gives the following.
+
+\begin{corollary}\label{cor:range}
+The least number of convex bodies that two hands cannot take apart is $6$, $7$ or $8$.
+\end{corollary}
+
+This holds for finite and for first-order motions. If a body can be translated to infinity in the direction $v$, then $(v,0)$ is a first-order motion of it, because $N\cdot v>0$ at a common disc would make interiors meet at once. A lock excludes both kinds of motion.
+
+We have three further results. Theorem~\ref{thm:slices} says when a body of a lock can be cut into slices so that a larger lock arises. Theorem~\ref{thm:six} shows that six bodies that are permuted by the half-turns about three perpendicular axes through one point, with orbits not of sizes $4$ and $2$, never form a lock; this covers all configurations of six bodies with the rotational symmetry of the regular tetrahedron. Section~\ref{sec:touch} shows that touching is essential: two hands that may regroup always take apart a configuration of pairwise disjoint bodies.
+
+\subsection*{Relation to earlier work}
+
+Snoeyink and Stolfi gave 30 bodies and we give eight. To our knowledge there was no earlier example with fewer than 30, and we know of no earlier family with a lock of every size from some size on. The idea to certify a split by a positive combination of contact forces and torques is that of Snoeyink and Stolfi \cite[p.~383]{SS94}, who applied it to the subsets of their 30 sticks with linear programs in floating-point arithmetic. Our certificates are exact. They also describe all splits at once: no subset can move infinitesimally if and only if certain blocking graphs, which depend on the direction of the motion, are all strongly connected. For details they refer to Wilson and Matsui \cite{WM92}; see also Wilson and Latombe \cite{WL92}. Guibas, Halperin, Hirukawa, Latombe and Wilson \cite{GHHLW98} study algorithms that decide whether some subset of an assembly can move infinitesimally.
+
+More is known for single bodies. Fejes T\'oth and Heppes \cite{FTH} call a packing relatively stable if no body can move while all others are fixed, and gave an example with twelve tetrahedra around a central polyhedron. Snoeyink and Stolfi showed that the central body is not needed \cite[Section~5]{SS94}. Seamons \cite{Se26}, in a recent preprint, found six tetrahedra none of which can move alone; by \cite[Theorem~7]{SS94} six is the least number. A lock is relatively stable, but it satisfies a stronger condition, since every group is held. On the other hand, no configuration of convex bodies resists if each body has its own hand: when the bodies move apart as in a uniform expansion of space, their interiors stay disjoint. This argument is due to de Bruijn \cite{dB54}, as quoted in \cite[Section~3]{SS94}. Goertzen \cite{Go24} treats interlocking assemblies in which a set of blocks is held fixed and the others move independently.
+
+Theorem~\ref{thm:C}(b) is due to Snoeyink and Stolfi. One inference in the printed proof of their Lemma~9 \cite[p.~376]{SS94} is not justified there: from the positions of certain rays in the plane through three contact points it is concluded that three separating planes of one body cut out a triangle in that plane. We give a short proof that avoids this step. It uses their reduction to five tetrahedra (their Lemma~8), and its second step recovers the five-cycle of their Lemma~11.
+
+\subsection*{The idea of the proofs}
+
+The lock of Theorem~\ref{thm:A} was found by numerical optimization. We started from locks of nine bodies with a threefold symmetry, deleted one body, and moved the planes of the other eight until every split was balanced. The planes were then rounded to small integers, and exact certificates were computed for all splits. The proof consists of these data. For Theorem~\ref{thm:B} we take a lock of nine bodies. A plane cuts off a part of one body such that the rest still forms a lock with the other eight. Just below the cut we take slabs parallel to it. A slab is held from three sides by three neighbours and from above by the body before it. The forces are the same for every slab, and only the marks shift. So any number of slabs can be added.
+
+For Theorem~\ref{thm:C} we use only the forces on single bodies. Each force balance says that four affine functions, one for each separating plane of the body, have a positive combination that is constant. This determines on which side of the planes the contact points lie, up to ten binary choices. Convexity then rules out every choice.
+
+\subsection*{What is proved by hand and what is computed}
+
+Theorem~\ref{thm:C}, the slicing theorem, Theorem~\ref{thm:six} and the results of Sections~\ref{sec:cert} and~\ref{sec:touch} are proved by hand. Theorem~\ref{thm:A} is a finite check in integer arithmetic of the 127 certificates. Theorem~\ref{thm:B} needs in addition two such checks, of 255 certificates each, and a few linear inequalities. The properties of the examples in Propositions~\ref{prop:data}, \ref{prop:nine} and~\ref{prop:thirteen} are computed exactly. Section~\ref{sec:comp} describes the computations and a formalization of Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C}(a) in Lean~4.
+
+\section{Certificates}\label{sec:cert}
+
+We write a rigid motion as $g(x)=Rx+t$ with a rotation $R$ and $t\in\R^3$, and $|g-\id|=|R-I|+|t|$ for its distance from the identity, with a fixed matrix norm. For a group $S$ we write $\inte S$ for the union of the interiors of its bodies. The following statement is known. Seamons \cite[Sections~5 and~6]{Se26} proves it for a single body, and the proof for groups is the same. We include it since all our locks depend on it.
+
+\begin{proposition}\label{prop:isolate}
+Suppose that the split $(S,T)$ has a certificate. Then $S$ has no first-order motion against $T$. Moreover there is $\varepsilon>0$ such that $\inte g(S)$ meets $\inte T$ for every rigid motion $g\ne\id$ with $|g-\id|<\varepsilon$. In particular no continuous motion of $S$ that starts at the identity and is not constant keeps the interiors disjoint.
+\end{proposition}
+
+\begin{proof}
+Let the certificate have marks $p_k$, normals $N_k$, weights $w_k$, discs $D_k$ and bodies $a_k\in S$, $b_k\in T$. We first show:
+
+\emph{($*$) If $v,u$ are vectors with $f_k(q):=N_k\cdot(v+u\times q)\le0$ for all $k$ and all interior points $q$ of $D_k$, then $v=u=0$.}
+
+By the two balances,
+\[
+\sum_kw_kf_k(p_k)=v\cdot\sum_kw_kN_k+u\cdot\sum_kw_k\,p_k\times N_k=0 .
+\]
+All terms are $\le0$ and $w_k>0$, so $f_k(p_k)=0$ for all $k$. The affine function $f_k$ is $\le0$ on the interior of $D_k$ and vanishes at the centre, so it vanishes on the whole plane of $D_k$. Hence its gradient $N_k\times u$ is parallel to $N_k$. It is also orthogonal to $N_k$, so it is $0$, and $u$ is parallel to every $N_k$. As the $N_k$ span $\R^3$, we get $u=0$. Then $N_k\cdot v=0$ for all $k$, and $v=0$.
+
+A first-order motion would satisfy the hypothesis of ($*$), so there is none. For the second statement suppose that there are $g_m=(R_m,t_m)\ne\id$ with $g_m\to\id$ and $\inte g_m(S)\cap\inte T=\emptyset$. Fix $k$ and an interior point $q$ of $D_k$. We claim that $N_k\cdot(g_m(q)-q)\le0$ for all large $m$. The body $b_k$ contains the convex hull of $D_k$ and one of its own interior points, and so it contains a half-ball about $q$ on its side of the plane. If $N_k\cdot(g_m(q)-q)>0$ for infinitely many $m$, then for some such $m$ the point $g_m(q)$ is an interior point of $b_k$. As $q\in a_k$ is a limit of interior points of $a_k$, some interior points of $g_m(a_k)$ lie in $\inte b_k$, a contradiction.
+
+Let $s_m=|R_m-I|+|t_m|>0$. After passing to a subsequence, $(R_m-I)/s_m\to A$ and $t_m/s_m\to v$ with $|A|+|v|=1$. From $(R_m-I)+(R_m-I)^{\mathsf T}=-(R_m-I)^{\mathsf T}(R_m-I)$ we see that $A$ is skew, so $Aq=u\times q$ for some $u$. Dividing the claim by $s_m$ gives $N_k\cdot(v+u\times q)\le0$ for all $k$ and all interior points $q$ of $D_k$. By ($*$), $u=v=0$, which contradicts $|A|+|v|=1$.
+\end{proof}
+
+If two bodies share a disc, then every plane that separates them contains this disc, so the plane is unique. We use this fact throughout.
+
+\begin{proposition}\label{prop:four}
+In a lock at least four pairs of touching bodies cross every split. So a lock of $n$ bodies has at least $2n$ pairs of touching bodies.
+\end{proposition}
+
+\begin{proof}
+All contacts between the same two bodies have the same normal, up to a positive factor. Three or fewer vectors that span $\R^3$ are linearly independent and have no relation with positive coefficients. So a certificate uses at least four pairs. For the second statement apply the first one to the splits of single bodies and add up.
+\end{proof}
+
+\begin{proposition}\label{prop:three}
+A body of a configuration that touches at most three others can be translated by a positive distance, with the others fixed and interiors disjoint. So if no body of a configuration of six bodies can move alone, then each body touches at least four others, and the graph of touching pairs contains the graph of the octahedron.
+\end{proposition}
+
+\begin{proof}
+Let $n_1,n_2,n_3$ be normals, pointing into the body $W$, of planes that separate $W$ from the bodies it touches. There is $d\ne0$ with $n_i\cdot d\ge0$ for all $i$: solve $n_i\cdot d=1$ if the $n_i$ are independent, and take $d$ orthogonal to all of them otherwise. Then $W+td$ stays on its side of the three planes for $t\ge0$, and it stays disjoint from the other bodies for small $t$. In the case of six bodies each body fails to touch at most one other. So the pairs that do not touch are disjoint, and the graph of touching pairs is the complete graph on six vertices without at most three disjoint edges.
+\end{proof}
+
+Both propositions are elementary and close to \cite[Corollary~6]{SS94}. By the first one a lock has at least five bodies.
+
+A body can be immobile although its split has no certificate. This is known as second-order immobility; see Rimon and Burdick \cite{RB98}, and Czyzowicz, Stojmenovic and Urrutia \cite{CSU99} for polygons held by three points. We give an example with contacts along polygons.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15,line width=0.5pt]
+\fill[black!10](-1,-1)--(3,-1)--(-1,2)--cycle;
+\draw[fill=black!30](0,-1)--(.5,-1)--(.5,-2)--(0,-2)--cycle;
+\draw[fill=black!30](-1,0)--(-1,-.5)--(-2,-.5)--(-2,0)--cycle;
+\draw[fill=black!30](.6,.8)--(.2,1.1)--(.8,1.9)--(1.2,1.6)--cycle;
+\draw(-1,-1)--(3,-1)--(-1,2)--cycle;
+\draw[dashed](0,0)circle(1);
+\fill(0,0)circle(1pt)node[right,font=\small]{$0$};
+\fill(0,-1)circle(1.3pt)node[above,font=\small]{$n_1$};
+\fill(-1,0)circle(1.3pt)node[right,font=\small]{$n_2$};
+\fill(.6,.8)circle(1.3pt)node[below left,font=\small]{$n_3$};
+\end{tikzpicture}
+\caption{The section at half height of the prism of Example~\ref{ex:prism} and of the three boxes. Each box touches the triangle on one side of the point where the incircle touches.}
+\label{fig:prism}
+\end{figure}
+
+\begin{example}\label{ex:prism}
+Let $\Delta$ be the triangle in the plane with vertices $(-1,-1),(3,-1),(-1,2)$. Its incircle has centre $0$ and radius $1$ and touches the sides at $n_1=(0,-1)$, $n_2=(-1,0)$ and $n_3=(\tfrac35,\tfrac45)$, which are also the outer unit normals. Let $n_i^\perp$ be $n_i$ turned counterclockwise by a right angle. The configuration consists of the prism $K=\Delta\times[0,1]$, the two plates $[-9,9]^2\times[-1,0]$ and $[-9,9]^2\times[1,2]$, and the three boxes
+\[
+B_i=\{n_i+sn_i^\perp+tn_i:\ 0\le s\le\tfrac12,\ 0\le t\le1\}\times[\tfrac1{10},\tfrac9{10}]
+\]
+(Figure~\ref{fig:prism}). \emph{The prism cannot move alone, but the split of $K$ against the other five bodies has no certificate.}
+
+There is no certificate for the following reason. The normals must span $\R^3$, so some contact with a box is used. A mark on the contact with $B_i$ is $p=n_i+sn_i^\perp+ze_3$ with $0<s<\frac12$, and the third component of $p\times n_i$ is $-s<0$. For the contacts with the plates this component is $0$. So the moments do not balance. In fact $(0,e_3)$ is a first-order motion of $K$.
+
+The prism does not move for the following reason. Let $g=(R,t)$ be close to the identity and let the interior of $g(K)$ meet no other body in its interior. Then $g(K)$ lies between the planes $x_3=0$ and $x_3=1$. If $Re_3$ makes the angle $\theta$ with $e_3$, then the vertical extent of $g(K)$ is at least $\cos\theta+2\sin\theta$, since $\Delta$ contains a disc of radius $1$. For small $\theta>0$ this is more than $1$. So $\theta=0$, $g$ does not move $K$ vertically, and it acts in the horizontal plane as a rotation $R'$ by an angle $\varphi$ and a translation $v$. The point $n_i$ of the section of $B_i$ is not in the interior of $R'\Delta+v$. As it is close to the $i$-th side only, $(R'n_i)\cdot(n_i-v)\ge1$, so $(R'n_i)\cdot v\le\cos\varphi-1$. There are $c_i>0$ with $\sum c_in_i=0$. Therefore $0\le\sum c_i(\cos\varphi-1)$ and $\varphi=0$. Then $n_i\cdot v\le0$ for all $i$ and $\sum c_in_i\cdot v=0$, so $n_i\cdot v=0$ for all $i$, and $v=0$.
+\end{example}
+
+\section{Eight bodies}\label{sec:eight}
+
+Table~\ref{tab:planes} lists for each pair $i<j$ with $i,j\in\{0,\dots,7\}$ an integer vector $N_{ij}=(a,b,c)$ and an integer $h_{ij}$. Body $i$ is the set of all $x\in\R^3$ with
+\[
+N_{ij}\cdot x\le h_{ij}\ \text{ for } j>i,\qquad N_{ji}\cdot x\ge h_{ji}\ \text{ for } j<i .
+\]
+So the plane $N_{ij}\cdot x=h_{ij}$ separates body $i$ from body $j$, and the interiors are pairwise disjoint by definition. Figure~\ref{fig:eight} shows the configuration.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{l@{\ \ }r@{\hspace{2.2em}}l@{\ \ }r@{\hspace{2.2em}}l@{\ \ }r}
+$ij$ & $a,\ b,\ c\mid h$ & $ij$ & $a,\ b,\ c\mid h$ & $ij$ & $a,\ b,\ c\mid h$\\[1pt]\hline\rule{0pt}{2.6ex}%
+$01$ & $4,\ 5,\ 18\mid-1$ & $14$ & $4,\ 6,\ 19\mid2$ & $34$ & $-20,\ -8,\ 2\mid-3$\\
+$02$ & $15,\ 11,\ -19\mid9$ & $15^*$ & $-2,\ -18,\ 20\mid4$ & $35$ & $-5,\ 17,\ -7\mid-12$\\
+$03$ & $-14,\ -9,\ 3\mid-1$ & $16$ & $-10,\ -13,\ -7\mid-3$ & $36$ & $16,\ 17,\ -4\mid-2$\\
+$04^*$ & $-1,\ 0,\ 11\mid-1$ & $17$ & $9,\ -13,\ -17\mid13$ & $37$ & $19,\ -17,\ 8\mid19$\\
+$05^*$ & $2,\ 2,\ 20\mid1$ & $23$ & $2,\ -19,\ 12\mid10$ & $45$ & $0,\ 4,\ 16\mid2$\\
+$06$ & $15,\ 14,\ 8\mid3$ & $24^*$ & $-11,\ -4,\ 4\mid-3$ & $46$ & $16,\ 8,\ -1\mid2$\\
+$07$ & $18,\ 9,\ 16\mid1$ & $25$ & $-4,\ -20,\ 19\mid4$ & $47$ & $-5,\ -6,\ -13\mid-1$\\
+$12$ & $-7,\ -13,\ 16\mid-3$ & $26^*$ & $-12,\ 6,\ 5\mid-7$ & $56$ & $-2,\ 10,\ 12\mid1$\\
+$13^*$ & $-1,\ -20,\ 9\mid6$ & $27$ & $-16,\ 9,\ 7\mid-17$ & $57^*$ & $-2,\ -9,\ -13\mid1$\\
+ & & & & $67^*$ & $13,\ -19,\ -7\mid12$
+\end{tabular}
+\caption{The $28$ planes $ax_1+bx_2+cx_3=h$ of the lock of eight bodies. Body $i$ lies on the side $\le h$ and body $j$ on the side $\ge h$ of the plane $ij$. The two bodies of a pair with an asterisk do not touch.}
+\label{tab:planes}
+\end{table}
+
+\newcommand{\eightbodies}{%
+\begin{scope}[eo]\cp{(-.32,-.523)--(-.308,-.553)--(5.647,-4.755)--(3.104,1.945)--(.392,.153)}\cp{(-1.066,-.939)--(.294,-.351)--(7,2.83)--(-.291,-.438)--(-.797,-.724)--(-.969,-.825)}\cp{(-2.3,-.05)--(-.772,-.062)--(-.303,-.041)--(.974,.102)--(1.003,.109)--(1.013,.121)--(-.132,.161)}\cp{(-.721,.909)--(-.534,.092)--(-.265,-.524)--(-.102,-.474)--(-.068,.111)--(-.245,.492)}\cp{(-.475,.182)--(.382,-.183)--(.322,-.066)--(-.273,.266)}\cp{(-2.152,.651)--(-.578,-.584)--(-.218,-.614)--(-.242,-.579)--(-.666,-.26)--(-2.009,.613)}\fill[blue!68](.259,-.02)--(-.031,-.143)--(.225,-.142)--(.925,.157)--cycle;\fill[blue!22](1.421,.196)--(.138,-.307)--(-11.209,-5.082)--cycle;\fill[blue!60](.259,-.02)--(-.379,-.22)--(-.031,-.143)--cycle;\fill[blue!59](.925,.157)--(.225,-.142)--(.138,-.307)--(1.421,.196)--cycle;\fill[blue!67](-.031,-.143)--(-.379,-.22)--(-11.209,-5.082)--(.138,-.307)--(.225,-.142)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.066,-.939)--(.294,-.351)--(7,2.83)--(-.291,-.438)--(-.797,-.724)--(-.969,-.825)}\cp{(-2.3,-.05)--(-.772,-.062)--(-.303,-.041)--(.974,.102)--(1.003,.109)--(1.013,.121)--(-.132,.161)}\cp{(-.721,.909)--(-.534,.092)--(-.265,-.524)--(-.102,-.474)--(-.068,.111)--(-.245,.492)}\fill[red!38](.392,.153)--(-.32,-.523)--(-.308,-.553)--cycle;\fill[red!68](3.104,1.945)--(.392,.153)--(-.308,-.553)--(5.647,-4.755)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.97,-.904)--(-.848,-.764)--(-.744,-.606)--(-.439,.049)--(-.177,.694)--(-.105,.959)}\cp{(-.721,.909)--(-.534,.092)--(-.265,-.524)--(-.102,-.474)--(-.068,.111)--(-.245,.492)}\fill[teal!37](-.969,-.825)--(-1.066,-.939)--(.294,-.351)--(-.797,-.724)--cycle;\fill[teal!39](-.797,-.724)--(.294,-.351)--(7,2.83)--(-.291,-.438)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-11.209,-5.082)--(1.421,.196)--(.925,.157)--(.259,-.02)--(-.379,-.22)}\cp{(-.475,.182)--(.382,-.183)--(.322,-.066)--(-.273,.266)}\cp{(-2.152,.651)--(-.578,-.584)--(-.218,-.614)--(-.242,-.579)--(-.666,-.26)--(-2.009,.613)}\fill[orange!40](-.744,-.606)--(-.439,.049)--(-.433,.101)--(-.848,-.764)--cycle;\fill[orange!38](-.439,.049)--(-.177,.694)--(-.105,.959)--(-.433,.101)--cycle;\fill[orange!44](-.848,-.764)--(-.433,.101)--(-.105,.959)--(-.97,-.904)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.066,-.939)--(.294,-.351)--(7,2.83)--(-.291,-.438)--(-.797,-.724)--(-.969,-.825)}\cp{(-.97,-.904)--(-.848,-.764)--(-.744,-.606)--(-.439,.049)--(-.177,.694)--(-.105,.959)}\cp{(-.721,.909)--(-.534,.092)--(-.265,-.524)--(-.102,-.474)--(-.068,.111)--(-.245,.492)}\cp{(-.475,.182)--(.382,-.183)--(.322,-.066)--(-.273,.266)}\fill[violet!44](-.303,-.041)--(-.328,.005)--(-2.3,-.05)--(-.772,-.062)--cycle;\fill[violet!64](1.013,.121)--(-.132,.161)--(-2.3,-.05)--(-.328,.005)--(1.003,.109)--cycle;\fill[violet!45](.974,.102)--(1.003,.109)--(-.328,.005)--(-.303,-.041)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.97,-.904)--(-.848,-.764)--(-.744,-.606)--(-.439,.049)--(-.177,.694)--(-.105,.959)}\cp{(-.475,.182)--(.382,-.183)--(.322,-.066)--(-.273,.266)}\fill[olive!34](-.265,-.524)--(-.102,-.474)--(-.721,.909)--(-.534,.092)--cycle;\fill[olive!57](-.102,-.474)--(-.068,.111)--(-.245,.492)--(-.721,.909)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.32,-.523)--(-.308,-.553)--(5.647,-4.755)--(3.104,1.945)--(.392,.153)}\cp{(-1.066,-.939)--(.294,-.351)--(7,2.83)--(-.291,-.438)--(-.797,-.724)--(-.969,-.825)}\fill[magenta!59](.322,-.066)--(-.273,.266)--(-.475,.182)--(.382,-.183)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.32,-.523)--(-.308,-.553)--(5.647,-4.755)--(3.104,1.945)--(.392,.153)}\cp{(-1.066,-.939)--(.294,-.351)--(7,2.83)--(-.291,-.438)--(-.797,-.724)--(-.969,-.825)}\cp{(-2.3,-.05)--(-.772,-.062)--(-.303,-.041)--(.974,.102)--(1.003,.109)--(1.013,.121)--(-.132,.161)}\fill[brown!49](-.666,-.26)--(-2.009,.613)--(-.242,-.579)--cycle;\fill[brown!22](-.578,-.584)--(-.218,-.614)--(-2.152,.651)--cycle;\fill[brown!69](-2.009,.613)--(-2.152,.651)--(-.218,-.614)--(-.242,-.579)--cycle;\end{scope}
+\draw(.128,-.075)--(-.031,-.143);
+\draw(-.031,-.143)--(.08,-.143);
+\draw(-.638,-.634)--(-11.209,-5.082);
+\draw(-11.209,-5.082)--(-.838,-.748);
+\draw(.108,-.067)--(-.082,-.127);
+\draw(-.083,-.155)--(-.031,-.143);
+\draw(-.395,-.227)--(-.592,-.316);
+\draw(-.8,-.409)--(-11.209,-5.082);
+\draw(.392,.153)--(.381,.143);
+\draw(.253,.021)--(-.092,-.306);
+\draw(-.094,-.337)--(.262,.022);
+\draw(.382,.143)--(.392,.153);
+\draw(3.104,1.945)--(.392,.153);
+\draw(-.257,-.589)--(5.647,-4.755);
+\draw(5.647,-4.755)--(3.414,1.129);
+\draw(3.383,1.209)--(3.104,1.945);
+\draw(-.969,-.825)--(-1.066,-.939);
+\draw(-1.066,-.939)--(-.967,-.897);
+\draw(-.962,-.895)--(.294,-.351);
+\draw(.294,-.351)--(-.797,-.724);
+\draw(-.797,-.724)--(-.838,-.748);
+\draw(-.92,-.797)--(-.969,-.825);
+\draw(.294,-.351)--(7,2.83);
+\draw(7,2.83)--(-.095,-.35);
+\draw(-.3,-.443)--(-.797,-.724);
+\draw(-.605,-.306)--(-.439,.049);
+\draw(-.439,.049)--(-.433,.101);
+\draw(-.433,.101)--(-.622,-.293);
+\draw(-.841,-.749)--(-.848,-.764);
+\draw(-.848,-.764)--(-.838,-.748);
+\draw(-.439,.049)--(-.398,.149);
+\draw(-.367,.227)--(-.177,.694);
+\draw(-.177,.694)--(-.105,.959);
+\draw(-.105,.959)--(-.388,.218);
+\draw(-.412,.155)--(-.433,.101);
+\draw(-.105,.959)--(-.463,.187);
+\draw(-.467,.178)--(-.67,-.258);
+\draw(-.912,-.779)--(-.97,-.904);
+\draw(-.97,-.904)--(-.848,-.764);
+\draw(-.551,-.001)--(-2.3,-.05);
+\draw(-2.3,-.05)--(-.772,-.062);
+\draw(-.772,-.062)--(-.575,-.053);
+\draw(-.485,-.049)--(-.473,-.049);
+\draw(.96,.123)--(-.081,.159);
+\draw(-.541,.121)--(-2.3,-.05);
+\draw(.131,.041)--(.913,.102);
+\draw(-.075,-.016)--(-.025,-.01);
+\draw(.18,.013)--(.892,.092);
+\draw(-.265,-.524)--(-.102,-.474);
+\draw(-.102,-.474)--(-.376,.14);
+\draw(-.43,.259)--(-.721,.909);
+\draw(-.721,.909)--(-.534,.092);
+\draw(-.534,.092)--(-.521,.062);
+\draw(-.478,-.036)--(-.265,-.524);
+\draw(-.102,-.474)--(-.074,.011);
+\draw(-.093,.166)--(-.245,.492);
+\draw(-.245,.492)--(-.255,.501);
+\draw(-.299,.54)--(-.721,.909);
+\draw(.221,-.01)--(-.273,.266);
+\draw(-.273,.266)--(-.475,.182);
+\draw(-.475,.182)--(.144,-.082);
+\draw(-.666,-.26)--(-.973,-.061);
+\draw(-1.16,.061)--(-2.009,.613);
+\draw(-2.009,.613)--(-1.186,.058);
+\draw(-1.01,-.061)--(-.378,-.487);
+\draw(-.37,-.482)--(-.666,-.26);
+\draw(-.578,-.584)--(-.553,-.586);
+\draw(-.298,-.607)--(-.222,-.614);
+\draw(-.396,-.497)--(-1.065,-.06);
+\draw(-1.238,.053)--(-2.152,.651);
+\draw(-2.152,.651)--(-1.373,.04);
+\draw(-1.248,-.059)--(-.578,-.584);
+\draw(-2.009,.613)--(-2.152,.651);
+}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[body,scale=2.4]
+\path[use as bounding box](-1.8,-1.62)rectangle(1.2,1.03);
+\begin{scope}\clip(-.3,-.222)circle(1.5);
+\eightbodies
+\node[lb]at(-0.975,-0.647){0};
+\node[lb]at(0.650,-0.672){1};
+\node[lb]at(0.275,-0.272){2};
+\node[lb]at(-0.575,-0.147){3};
+\node[lb]at(-0.650,0.028){4};
+\node[lb]at(-0.250,-0.122){5};
+\node[lb]at(-0.275,0.178){6};
+\node[lb]at(-0.650,-0.397){7};
+\end{scope}
+\node[font=\small]at(-.3,-1.5){(a)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[body,scale=1.38]
+\path[use as bounding box](-3.5,-2.82)rectangle(1.7,.95);
+\begin{scope}\clip(-.9,-.666)circle(2.6);
+\begin{scope}[eo]\cp{(.05,-.928)--(.062,-.959)--(6.017,-5.16)--(3.474,1.539)--(.762,-.253)}\cp{(-3.419,-.085)--(-1.845,-1.319)--(-1.485,-1.35)--(-1.508,-1.314)--(-1.933,-.996)--(-3.276,-.123)}\fill[blue!68](-.218,-.729)--(-.508,-.853)--(-.251,-.852)--(.448,-.553)--cycle;\fill[blue!22](.944,-.514)--(-.338,-1.017)--(-11.686,-5.792)--cycle;\fill[blue!60](-.218,-.729)--(-.856,-.93)--(-.508,-.853)--cycle;\fill[blue!59](.448,-.553)--(-.251,-.852)--(-.338,-1.017)--(.944,-.514)--cycle;\fill[blue!67](-.508,-.853)--(-.856,-.93)--(-11.686,-5.792)--(-.338,-1.017)--(-.251,-.852)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-2.068,-2.148)--(-.709,-1.56)--(5.998,1.621)--(-1.294,-1.647)--(-1.799,-1.933)--(-1.971,-2.034)}\fill[red!38](.762,-.253)--(.05,-.928)--(.062,-.959)--cycle;\fill[red!68](3.474,1.539)--(.762,-.253)--(.062,-.959)--(6.017,-5.16)--cycle;\end{scope}
+\fill[teal!37](-1.971,-2.034)--(-2.068,-2.148)--(-.709,-1.56)--(-1.799,-1.933)--cycle;\fill[teal!39](-1.799,-1.933)--(-.709,-1.56)--(5.998,1.621)--(-1.294,-1.647)--cycle;
+\begin{scope}[eo]\cp{(-3.419,-.085)--(-1.845,-1.319)--(-1.485,-1.35)--(-1.508,-1.314)--(-1.933,-.996)--(-3.276,-.123)}\fill[orange!40](-1.959,-1.079)--(-1.653,-.424)--(-1.647,-.372)--(-2.062,-1.237)--cycle;\fill[orange!38](-1.653,-.424)--(-1.391,.221)--(-1.319,.485)--(-1.647,-.372)--cycle;\fill[orange!44](-2.062,-1.237)--(-1.647,-.372)--(-1.319,.485)--(-2.184,-1.377)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-2.184,-1.377)--(-2.062,-1.237)--(-1.959,-1.079)--(-1.653,-.424)--(-1.391,.221)--(-1.319,.485)}\cp{(-1.279,.819)--(-1.092,.001)--(-.823,-.615)--(-.66,-.564)--(-.626,.02)--(-.803,.402)}\cp{(-.443,.223)--(.414,-.142)--(.354,-.025)--(-.24,.308)}\fill[violet!44](-.775,.029)--(-.8,.074)--(-2.773,.02)--(-1.245,.007)--cycle;\fill[violet!64](.54,.191)--(-.604,.23)--(-2.773,.02)--(-.8,.074)--(.531,.178)--cycle;\fill[violet!45](.502,.171)--(.531,.178)--(-.8,.074)--(-.775,.029)--cycle;\end{scope}
+\fill[olive!34](-.823,-.615)--(-.66,-.564)--(-1.279,.819)--(-1.092,.001)--cycle;\fill[olive!57](-.66,-.564)--(-.626,.02)--(-.803,.402)--(-1.279,.819)--cycle;
+\fill[magenta!59](.354,-.025)--(-.24,.308)--(-.443,.223)--(.414,-.142)--cycle;
+\fill[brown!49](-1.933,-.996)--(-3.276,-.123)--(-1.508,-1.314)--cycle;\fill[brown!22](-1.845,-1.319)--(-1.485,-1.35)--(-3.419,-.085)--cycle;\fill[brown!69](-3.276,-.123)--(-3.419,-.085)--(-1.485,-1.35)--(-1.508,-1.314)--cycle;
+\draw(-.218,-.729)--(-.508,-.853);
+\draw(-.508,-.853)--(-.251,-.852);
+\draw(-.251,-.852)--(.444,-.555);
+\draw(.445,-.554)--(-.218,-.729);
+\draw(.165,-.819)--(-.338,-1.017);
+\draw(-.338,-1.017)--(-11.686,-5.792);
+\draw(-11.686,-5.792)--(.128,-.855);
+\draw(-.218,-.729)--(-.856,-.93);
+\draw(-.856,-.93)--(-.508,-.853);
+\draw(-.251,-.852)--(-.338,-1.017);
+\draw(-.856,-.93)--(-1.585,-1.257);
+\draw(-1.743,-1.328)--(-11.686,-5.792);
+\draw(.762,-.253)--(.05,-.928);
+\draw(.05,-.928)--(.062,-.959);
+\draw(.062,-.959)--(.762,-.253);
+\draw(3.474,1.539)--(.762,-.253);
+\draw(.062,-.959)--(.132,-1.008);
+\draw(.262,-1.1)--(6.017,-5.16);
+\draw(6.017,-5.16)--(3.833,.594);
+\draw(3.815,.642)--(3.474,1.539);
+\draw(-1.971,-2.034)--(-2.068,-2.148);
+\draw(-2.068,-2.148)--(-.709,-1.56);
+\draw(-.709,-1.56)--(-1.799,-1.933);
+\draw(-1.799,-1.933)--(-1.971,-2.034);
+\draw(-.709,-1.56)--(5.998,1.621);
+\draw(5.998,1.621)--(-1.294,-1.647);
+\draw(-1.294,-1.647)--(-1.799,-1.933);
+\draw(-1.923,-1.003)--(-1.653,-.424);
+\draw(-1.653,-.424)--(-1.647,-.372);
+\draw(-1.647,-.372)--(-1.943,-.989);
+\draw(-2.031,-1.173)--(-2.062,-1.237);
+\draw(-2.062,-1.237)--(-2.024,-1.179);
+\draw(-1.653,-.424)--(-1.391,.221);
+\draw(-1.391,.221)--(-1.319,.485);
+\draw(-1.319,.485)--(-1.647,-.372);
+\draw(-1.319,.485)--(-1.99,-.959);
+\draw(-2.074,-1.14)--(-2.184,-1.377);
+\draw(-2.184,-1.377)--(-2.062,-1.237);
+\draw(-1.107,.066)--(-1.458,.056);
+\draw(-1.519,.054)--(-2.773,.02);
+\draw(-2.773,.02)--(-1.54,.01);
+\draw(-1.477,.009)--(-1.245,.007);
+\draw(-1.245,.007)--(-1.095,.014);
+\draw(.54,.191)--(-.069,.212);
+\draw(-.44,.225)--(-.604,.23);
+\draw(-.604,.23)--(-.718,.219);
+\draw(-1.133,.179)--(-1.419,.151);
+\draw(-1.477,.146)--(-2.773,.02);
+\draw(-.656,.086)--(-.203,.121);
+\draw(.057,.141)--(.531,.178);
+\draw(.531,.178)--(.54,.191);
+\draw(.502,.171)--(.531,.178);
+\draw(-.637,.044)--(-.15,.098);
+\draw(.086,.125)--(.502,.171);
+\draw(-.823,-.615)--(-.66,-.564);
+\draw(-.66,-.564)--(-1.279,.819);
+\draw(-1.279,.819)--(-1.092,.001);
+\draw(-1.092,.001)--(-.823,-.615);
+\draw(-.66,-.564)--(-.626,.02);
+\draw(-.626,.02)--(-.803,.402);
+\draw(-.803,.402)--(-1.279,.819);
+\draw(.354,-.025)--(-.24,.308);
+\draw(-.24,.308)--(-.443,.223);
+\draw(-.443,.223)--(.414,-.142);
+\draw(.414,-.142)--(.354,-.025);
+\draw(-1.933,-.996)--(-3.276,-.123);
+\draw(-3.276,-.123)--(-1.508,-1.314);
+\draw(-1.508,-1.314)--(-1.933,-.996);
+\draw(-1.845,-1.319)--(-1.485,-1.35);
+\draw(-1.485,-1.35)--(-3.419,-.085);
+\draw(-3.419,-.085)--(-1.845,-1.319);
+\draw(-3.276,-.123)--(-3.419,-.085);
+\draw(-1.485,-1.35)--(-1.508,-1.314);
+\node[lb]at(-0.857,-1.099){0};
+\node[lb]at(1.180,-1.186){1};
+\node[lb]at(-0.943,-1.576){2};
+\node[lb]at(-1.810,-0.666){3};
+\node[lb]at(-0.597,0.158){4};
+\node[lb]at(-0.900,0.114){5};
+\node[lb]at(-0.207,0.201){6};
+\node[lb]at(-1.853,-1.186){7};
+\end{scope}
+\node[font=\small]at(-.9,-2.6){(b)};
+\end{tikzpicture}
+
+\begin{tikzpicture}[body,line width=0.15pt,scale=0.48]
+\begin{scope}\clip(-11.3,-5.2)rectangle(7.1,2.95);
+\eightbodies
+\end{scope}
+\draw[line width=0.4pt](-.3,-.222)circle(1.5);
+\node[font=\small]at(-4,-4.3){(c)};
+\end{tikzpicture}
+\caption{The lock of eight bodies, orthogonal projection along $(3,0,2)$, seen from the side of $(3,0,2)$. (a) The central part, inside a circle of radius $1.5$. (b) The same bodies pulled apart: body $i$ is translated by $2c_i$, where $c_i$ is an interior point, the mean of the centres of its contact polygons; the circle has radius $2.6$. (c) The whole configuration, with the circle of (a).}
+\label{fig:eight}
+\end{figure}
+
+\begin{proof}[Proof of Theorem \ref{thm:A}]
+The vertices of each body are computed from the planes. All bodies are bounded and have interior points. There are $2^7-1=127$ splits. For each of them the supplementary data contain a certificate: a list of pairs $ij$ that cross the split, with integers $w>0$ and $z\in\mathbb Z^3$, which stand for the weight $w$ and the mark $p=z/w$. For a mark on the plane $ij$ one has to check that $N_{ij}\cdot z=wh_{ij}$ and that $p$ satisfies each of the six other inequalities of body $i$ and the six others of body $j$ strictly. Then $p$ is the centre of a disc of the plane that lies in both bodies. The two balances and the rank of the normals are checked in integers. All 127 certificates pass; they have between $4$ and $14$ contacts. By Proposition~\ref{prop:isolate} no group can move against the others, neither to first order nor by a finite motion.
+\end{proof}
+
+\begin{example}\label{ex:cert}
+Table~\ref{tab:cert} shows a certificate for the split of body $5$ against the seven others. Body $5$ touches the bodies $2,3,4,6$ only, so all four contacts are needed, and the weights are determined by the normals up to a common factor. Both sums in the last row vanish, and any three of the four normals are linearly independent.
+\end{example}
+
+\begin{table}[t]
+\centering\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cclll}
+neighbour & $w$ & $N$ (out of body $5$) & mark $p$ & $w\,p\times N$\\[1pt]\hline\rule{0pt}{2.6ex}%
+$2$ & $2$ & $(4,20,-19)$ & $\frac1{24}(29,-3,8)$ & $\frac1{12}(-103,583,592)$\\
+$3$ & $62$ & $(5,-17,7)$ & $\frac1{124}(47,-56,43)$ & $\frac12(339,-114,-519)$\\
+$4$ & $144$ & $(0,-4,-16)$ & $\frac1{24}(7,-8,5)$ & $(888,672,-168)$\\
+$6$ & $159$ & $(-2,10,12)$ & $\frac1{118296}(34280,-30722,41173)$ & $\frac1{12}(-12587,-7963,4538)$\\\hline
+sum & & $\sum wN=(0,0,0)$ & & $(0,0,0)$
+\end{tabular}
+\caption{A certificate for the split of body $5$ against the seven others.}
+\label{tab:cert}
+\end{table}
+
+\begin{proposition}\label{prop:data}
+For the eight bodies of Table~\ref{tab:planes} the following holds.
+\begin{enumerate}
+\item[(i)] Exactly $20$ pairs touch, each in a polygon with interior points. The other eight pairs are disjoint.
+\item[(ii)] The identity is the only isometry of space that maps the configuration to itself.
+\item[(iii)] If any one body is removed, then some group of the other seven can be translated to infinity.
+\item[(iv)] The numbers of vertices, edges and facets, the diameters and the neighbours of the bodies are those of Table~\ref{tab:data}. The union has diameter $21.373$. The smallest contact polygon in diameter is that of the pair $36$, with diameter $0.06996$, and the smallest in area is that of the pair $37$, with area $0.00180$.
+\end{enumerate}
+Decimal numbers are rounded.
+\end{proposition}
+
+\begin{proof}
+Parts (i) and (iv) are computed from the exact vertices. For (ii), the eight volumes are pairwise different, so an isometry that preserves the configuration maps every body to itself and fixes its centroid. The eight centroids do not lie in a plane, so it is the identity. For (iii), let $S$ be the group and $v$ the vector in Table~\ref{tab:data}. For every body $a$ of $S$ and every remaining body $b$ outside $S$ the normal $N$ out of $a$ of the plane of the pair in Table~\ref{tab:planes} satisfies $N\cdot v\le0$. So $a+tv$ stays on its side of this plane for all $t\ge0$.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{ccrlll}
+body & vertices, edges, facets & diameter & touches & $S$ & $v$\\[1pt]\hline\rule{0pt}{2.6ex}%
+$0$ & $8,12,6$ & $14.930$ & $1,2,3,6,7$ & $1$ & $(-1,2,-2)$\\
+$1$ & $6,9,5$ & $9.012$ & $0,2,4,6,7$ & $2$ & $(1,1,-1)$\\
+$2$ & $8,12,6$ & $15.860$ & $0,1,3,5,7$ & $1,3,4,5,6$ & $(-1,1,1)$\\
+$3$ & $8,12,6$ & $2.322$ & $0,2,4,5,6,7$ & $0$ & $(-1,-1,-1)$\\
+$4$ & $8,12,6$ & $3.750$ & $1,3,5,6,7$ & $1$ & $(1,1,0)$\\
+$5$ & $6,9,5$ & $2.378$ & $2,3,4,6$ & $4$ & $(-1,-1,1)$\\
+$6$ & $6,9,5$ & $1.298$ & $0,1,3,4,5$ & $3,4,5$ & $(-2,-1,2)$\\
+$7$ & $6,9,5$ & $2.314$ & $0,1,2,3,4$ & $3$ & $(1,-2,2)$
+\end{tabular}
+\caption{The eight bodies. The last two columns refer to the configuration without the body of the row: there the group $S$ can be translated to infinity in the direction $v$.}
+\label{tab:data}
+\end{table}
+
+\section{Slices, and a lock of every size}\label{sec:slices}
+
+\begin{lemma}\label{lem:add}
+Let $C$ be a lock and let $X$ be a body whose interior is disjoint from the interiors of the bodies of $C$. If the split of $\{X\}$ against $C$ has a certificate, then $C\cup\{X\}$ is a lock.
+\end{lemma}
+
+\begin{proof}
+Let $(S,T)$ be a split of $C\cup\{X\}$, and let $X\in T$; the other case is symmetric. If $T=\{X\}$, a certificate exists by assumption. Otherwise $(S,T\setminus\{X\})$ is a split of $C$, and its certificate is also a certificate of $(S,T)$, since all its contacts cross $(S,T)$.
+\end{proof}
+
+\begin{theorem}\label{thm:slices}
+Let $K$ be a body, $f\in\R^3$ and $\lambda\in\R$. Let $C$ be a lock that contains $K_1=K\cap\{x:f\cdot x\ge\lambda\}$, and let the interior of $K$ be disjoint from the interiors of the other bodies of $C$. Suppose that $C$ contains three other bodies $B_1,B_2,B_3$ with the following properties.
+\begin{enumerate}
+\item[(1)] $B_i$ is separated from $K$ by a plane with normal $n_i$ pointing into $K$. The $n_i$ are linearly independent, and $f=\sum w_in_i$ with weights $w_i>0$.
+\item[(2)] There are points $Q_i$ with $f\cdot Q_i=\lambda$ such that $Q_i$ is the centre of a disc of the $i$-th plane contained in $K$ and in $B_i$.
+\item[(3)] There is an interior point $p$ of $K$ with $f\cdot p=\lambda$ and $\sum w_i\,Q_i\times n_i=p\times f$.
+\end{enumerate}
+Then for every $m\ge1$ and every small enough $\varepsilon>0$ the bodies of $C$ together with the $m$ slabs
+\[
+X_j=K\cap\{x:\lambda-j\varepsilon\le f\cdot x\le\lambda-(j-1)\varepsilon\},\qquad j=1,\dots,m,
+\]
+form a lock.
+\end{theorem}
+
+\begin{proof}
+By (1), $f$ is not parallel to any $n_i$. So there is a linear combination $v_i$ of $f$ and $n_i$ with $v_i\cdot n_i=0$ and $f\cdot v_i=1$. Then $f\cdot(v_i\times n_i)=0$. Put
+\[
+M(s)=\sum_iw_i(Q_i-sv_i)\times n_i .
+\]
+By (3), $f\cdot M(0)=0$, so $f\cdot M(s)=0$ for all $s$. Hence for every $s$ and $l$ there is a unique point $p(s,l)$ with
+\[
+p(s,l)\times f=M(s),\qquad f\cdot p(s,l)=l,\qquad\text{namely}\quad p(s,l)=\frac{f\times M(s)+lf}{|f|^2}.
+\]
+It is affine in $(s,l)$, and $p(0,\lambda)=p$. So there is $s_0>0$ such that for $0\le s\le s_0$ and $\lambda-s_0\le l\le\lambda$ the point $p(s,l)$ is interior to $K$ and the points $Q_i-sv_i$ are still centres of discs of their planes contained in $K$ and in $B_i$.
+
+Let $m\varepsilon\le s_0$. For the slab $X_j$ take $s=(j-\frac12)\varepsilon$. The points $Q_i-sv_i$ satisfy $f\cdot(Q_i-sv_i)=\lambda-s$, which lies strictly between the two bounds of $X_j$. So they are centres of discs contained in $X_j$ and in $B_i$. The point $p'=p(s,\lambda-(j-1)\varepsilon)$ lies on the plane between $X_j$ and the body above it, which is $X_{j-1}$, or $K_1$ if $j=1$. As $p'$ is interior to $K$, it is the centre of a disc of this plane contained in both. Now take the four contacts with these marks, the normals $-n_1,-n_2,-n_3$ and $f$ out of $X_j$, and the weights $w_1,w_2,w_3$ and $1$. The normals span $\R^3$, and
+\[
+-\sum_iw_in_i+f=0,\qquad-\sum_iw_i(Q_i-sv_i)\times n_i+p'\times f=-M(s)+M(s)=0 .
+\]
+So $X_j$ has a certificate against $B_1,B_2,B_3$ and the body above it. The interior of $X_j$ is disjoint from the interiors of $K_1$, of the other slabs, and of the other bodies of $C$, because $X_j\subset K$. We add $X_1,\dots,X_m$ one after the other by Lemma~\ref{lem:add}.
+\end{proof}
+
+\subsection*{Nine bodies}
+
+Let $\sigma(x_1,x_2,x_3)=(x_3,x_1,x_2)$, a rotation of order $3$. It acts on the indices $0,\dots,8$ by $0\to1\to2\to0$, $3\to4\to5\to3$, $6\to7\to8\to6$. The $36$ pairs of indices fall into $12$ orbits. Table~\ref{tab:nine} gives a plane for one pair in each orbit, with body $i$ on the side $\le h$ and body $j$ on the side $\ge h$. If $(a,b,c\mid h)$ is the plane of the pair $ij$, then $(c,a,b\mid h)$ is the plane of the pair $\sigma(i)\sigma(j)$, with body $\sigma(i)$ on the side $\le h$ and body $\sigma(j)$ on the side $\ge h$. For example, the plane $(13,12,19\mid-1)$ has body $2$ on the side $\le-1$ and body $0$ on the side $\ge-1$. Each body is cut out by its eight planes.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l@{\ \ }r@{\hspace{2.2em}}l@{\ \ }r@{\hspace{2.2em}}l@{\ \ }r}
+$ij$ & $a,\ b,\ c\mid h$ & $ij$ & $a,\ b,\ c\mid h$ & $ij$ & $a,\ b,\ c\mid h$\\[1pt]\hline\rule{0pt}{2.6ex}%
+$01$ & $19,\ 13,\ 12\mid-1$ & $06^*$ & $19,\ 15,\ 10\mid-1$ & $36^*$ & $1,\ -24,\ -10\mid-6$\\
+$03$ & $12,\ 8,\ 22\mid5$ & $07$ & $-4,\ 10,\ -24\mid-2$ & $37$ & $-13,\ 2,\ -23\mid-1$\\
+$04^*$ & $22,\ 10,\ 10\mid4$ & $08$ & $21,\ 14,\ -5\mid-4$ & $38$ & $15,\ -17,\ 12\mid0$\\
+$05^*$ & $23,\ 13,\ -2\mid0$ & $34$ & $12,\ 1,\ 23\mid7$ & $67$ & $-6,\ 21,\ 15\mid0$
+\end{tabular}
+\caption{Twelve of the $36$ planes of the lock of nine bodies. The others follow by the rotation $\sigma$. The pairs with an asterisk do not touch.}
+\label{tab:nine}
+\end{table}
+
+\begin{proposition}\label{prop:nine}
+The nine bodies of Table~\ref{tab:nine} form a lock. Its group of isometries has order $3$ and is generated by $\sigma$. Exactly $24$ pairs touch, each in a polygon with interior points, and the other $12$ pairs are disjoint. Without any one of the bodies the other eight do not form a lock.
+\end{proposition}
+
+\begin{proof}
+By computation. Certificates for all $2^8-1=255$ splits are in the supplementary data and are checked as in the proof of Theorem~\ref{thm:A}. The other statements are computed from the exact vertices.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[body,scale=1.2]
+\begin{scope}\clip(0,0)circle(3.2);
+\begin{scope}[eo]\cp{(-1.24,.92)--(3.14,-44.319)--(.072,-.92)--(0,-.521)--(-.047,-.275)--(-.101,-.108)--(-.618,.476)--(-1.148,.883)}\cp{(-1.301,.486)--(-.796,-1.894)--(-.114,-.296)--(0,0)--(-.016,.075)--(-.066,.148)--(-.466,.377)}\fill[blue!58](1.339,.552)--(1.417,.613)--(-39.952,19.44)--(-.043,.142)--(.721,.297)--cycle;\fill[blue!22](-.452,.261)--(-.215,.178)--(-.043,.142)--(-39.952,19.44)--(-.833,.397)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-39.952,19.44)--(-.833,.397)--(-.452,.261)--(-.215,.178)--(-.043,.142)--(.721,.297)--(1.339,.552)--(1.417,.613)}\cp{(-1.242,1.636)--(-.2,.247)--(0,0)--(.073,-.024)--(.161,-.017)--(.559,.215)--(1.072,.883)}\fill[red!64](-.191,-1.435)--(-.177,-1.534)--(36.811,24.879)--(.145,-.034)--(-.103,-.773)--cycle;\fill[red!49](36.811,24.879)--(.761,.523)--(.452,.261)--(.262,.097)--(.145,-.034)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.191,-1.435)--(-.177,-1.534)--(36.811,24.879)--(.761,.523)--(.452,.261)--(.262,.097)--(.145,-.034)--(-.103,-.773)}\cp{(-.095,-.131)--(-.093,-.592)--(.229,-1.37)--(2.038,.258)--(.314,.049)--(0,0)--(-.057,-.052)}\fill[teal!67](-1.148,.883)--(-1.24,.92)--(3.14,-44.319)--(-.101,-.108)--(-.618,.476)--cycle;\fill[teal!50](-.047,-.275)--(-.101,-.108)--(3.14,-44.319)--(.072,-.92)--(0,-.521)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-39.952,19.44)--(-.833,.397)--(-.452,.261)--(-.215,.178)--(-.043,.142)--(.721,.297)--(1.339,.552)--(1.417,.613)}\cp{(-.191,-1.435)--(-.177,-1.534)--(36.811,24.879)--(.761,.523)--(.452,.261)--(.262,.097)--(.145,-.034)--(-.103,-.773)}\cp{(-1.24,.92)--(3.14,-44.319)--(.072,-.92)--(0,-.521)--(-.047,-.275)--(-.101,-.108)--(-.618,.476)--(-1.148,.883)}\cp{(-2.121,-5.852)--(7.92,8.834)--(.622,.674)--(-.227,-.393)--(-.79,-1.369)}\cp{(-.095,-.131)--(-.093,-.592)--(.229,-1.37)--(2.038,.258)--(.314,.049)--(0,0)--(-.057,-.052)}\cp{(-1.301,.486)--(-.796,-1.894)--(-.114,-.296)--(0,0)--(-.016,.075)--(-.066,.148)--(-.466,.377)}\fill[orange!52](-.79,1.369)--(-4.007,4.763)--(.188,-.725)--cycle;\fill[orange!62](-.79,1.369)--(.188,-.725)--(.273,-.875)--(-.227,.393)--cycle;\fill[orange!38](-4.007,4.763)--(3.691,-11.276)--(.273,-.875)--(.188,-.725)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-39.952,19.44)--(-.833,.397)--(-.452,.261)--(-.215,.178)--(-.043,.142)--(.721,.297)--(1.339,.552)--(1.417,.613)}\cp{(-.191,-1.435)--(-.177,-1.534)--(36.811,24.879)--(.761,.523)--(.452,.261)--(.262,.097)--(.145,-.034)--(-.103,-.773)}\cp{(-1.24,.92)--(3.14,-44.319)--(.072,-.92)--(0,-.521)--(-.047,-.275)--(-.101,-.108)--(-.618,.476)--(-1.148,.883)}\cp{(-4.007,4.763)--(3.691,-11.276)--(.273,-.875)--(-.227,.393)--(-.79,1.369)}\cp{(-1.301,.486)--(-.796,-1.894)--(-.114,-.296)--(0,0)--(-.016,.075)--(-.066,.148)--(-.466,.377)}\cp{(-1.242,1.636)--(-.2,.247)--(0,0)--(.073,-.024)--(.161,-.017)--(.559,.215)--(1.072,.883)}\fill[violet!64](1.581,0)--(6.128,1.089)--(-.722,.2)--cycle;\fill[violet!42](1.581,0)--(-.722,.2)--(-.895,.202)--(.454,0)--cycle;\fill[violet!63](-.722,.2)--(6.128,1.089)--(-11.611,2.441)--(-.895,.202)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-39.952,19.44)--(-.833,.397)--(-.452,.261)--(-.215,.178)--(-.043,.142)--(.721,.297)--(1.339,.552)--(1.417,.613)}\cp{(-.191,-1.435)--(-.177,-1.534)--(36.811,24.879)--(.761,.523)--(.452,.261)--(.262,.097)--(.145,-.034)--(-.103,-.773)}\cp{(-1.24,.92)--(3.14,-44.319)--(.072,-.92)--(0,-.521)--(-.047,-.275)--(-.101,-.108)--(-.618,.476)--(-1.148,.883)}\cp{(-11.611,2.441)--(-.895,.202)--(.454,0)--(1.581,0)--(6.128,1.089)}\cp{(-.095,-.131)--(-.093,-.592)--(.229,-1.37)--(2.038,.258)--(.314,.049)--(0,0)--(-.057,-.052)}\cp{(-1.242,1.636)--(-.2,.247)--(0,0)--(.073,-.024)--(.161,-.017)--(.559,.215)--(1.072,.883)}\fill[olive!67](-.79,-1.369)--(-2.121,-5.852)--(.534,.525)--cycle;\fill[olive!63](-.79,-1.369)--(.534,.525)--(.622,.674)--(-.227,-.393)--cycle;\fill[olive!58](-2.121,-5.852)--(7.92,8.834)--(.622,.674)--(.534,.525)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.191,-1.435)--(-.177,-1.534)--(36.811,24.879)--(.761,.523)--(.452,.261)--(.262,.097)--(.145,-.034)--(-.103,-.773)}\cp{(-11.611,2.441)--(-.895,.202)--(.454,0)--(1.581,0)--(6.128,1.089)}\fill[magenta!66](-.093,-.592)--(.151,-.027)--(.128,-.025)--(-.057,-.052)--(-.095,-.131)--cycle;\fill[magenta!54](-.093,-.592)--(.229,-1.37)--(2.038,.258)--(.151,-.027)--cycle;\fill[magenta!53](.151,-.027)--(2.038,.258)--(.314,.049)--(0,0)--(.128,-.025)--cycle;\fill[magenta!63](.128,-.025)--(0,0)--(-.057,-.052)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.24,.92)--(3.14,-44.319)--(.072,-.92)--(0,-.521)--(-.047,-.275)--(-.101,-.108)--(-.618,.476)--(-1.148,.883)}\cp{(-2.121,-5.852)--(7.92,8.834)--(.622,.674)--(-.227,-.393)--(-.79,-1.369)}\fill[brown!65](-.466,.377)--(-.099,-.118)--(-.085,-.098)--(-.016,.075)--(-.066,.148)--cycle;\fill[brown!34](-.466,.377)--(-1.301,.486)--(-.796,-1.894)--(-.099,-.118)--cycle;\fill[brown!28](-.099,-.118)--(-.796,-1.894)--(-.114,-.296)--(0,0)--(-.085,-.098)--cycle;\fill[brown!52](-.085,-.098)--(0,0)--(-.016,.075)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-39.952,19.44)--(-.833,.397)--(-.452,.261)--(-.215,.178)--(-.043,.142)--(.721,.297)--(1.339,.552)--(1.417,.613)}\cp{(-4.007,4.763)--(3.691,-11.276)--(.273,-.875)--(-.227,.393)--(-.79,1.369)}\fill[cyan!63](.559,.215)--(1.072,.883)--(-1.242,1.636)--(-.052,.145)--cycle;\fill[cyan!57](.559,.215)--(-.052,.145)--(-.043,.123)--(.073,-.024)--(.161,-.017)--cycle;\fill[cyan!22](-.052,.145)--(-1.242,1.636)--(-.2,.247)--(0,0)--(-.043,.123)--cycle;\fill[cyan!33](-.043,.123)--(0,0)--(.073,-.024)--cycle;\end{scope}
+\draw(1.339,.552)--(1.417,.613);
+\draw(1.417,.613)--(-39.952,19.44);
+\draw(-39.952,19.44)--(-1.22,.711);
+\draw(-.126,.182)--(-.043,.142);
+\draw(-.043,.142)--(.721,.297);
+\draw(.721,.297)--(1.339,.552);
+\draw(-.065,.147)--(-.043,.142);
+\draw(-39.952,19.44)--(-1.207,.579);
+\draw(-.191,-1.435)--(-.177,-1.534);
+\draw(-.177,-1.534)--(36.811,24.879);
+\draw(36.811,24.879)--(1.225,.701);
+\draw(.221,.018)--(.145,-.034);
+\draw(.145,-.034)--(-.103,-.773);
+\draw(-.103,-.773)--(-.191,-1.435);
+\draw(36.811,24.879)--(1.105,.755);
+\draw(.16,-.017)--(.145,-.034);
+\draw(-1.148,.883)--(-1.24,.92);
+\draw(-1.24,.92)--(3.14,-44.319);
+\draw(3.14,-44.319)--(-.006,-1.412);
+\draw(-.095,-.201)--(-.101,-.108);
+\draw(-.101,-.108)--(-.618,.476);
+\draw(-.618,.476)--(-1.148,.883);
+\draw(-.094,-.13)--(-.101,-.108);
+\draw(3.14,-44.319)--(.102,-1.335);
+\draw(-1.206,1.807)--(-4.007,4.763);
+\draw(-4.007,4.763)--(-2.037,2.185);
+\draw(-4.007,4.763)--(-2.975,2.612);
+\draw(-2.241,1.083)--(-1.007,-1.488);
+\draw(.306,-4.222)--(3.691,-11.276);
+\draw(3.691,-11.276)--(.6,-1.871);
+\draw(2.168,.141)--(6.128,1.089);
+\draw(6.128,1.089)--(2.911,.671);
+\draw(6.128,1.089)--(3.749,1.27);
+\draw(2.058,1.399)--(-.786,1.616);
+\draw(-3.81,1.846)--(-11.611,2.441);
+\draw(-11.611,2.441)--(-1.921,.416);
+\draw(-.962,-1.948)--(-2.121,-5.852);
+\draw(-2.121,-5.852)--(-.874,-2.856);
+\draw(-2.121,-5.852)--(-.775,-3.882);
+\draw(.183,-2.482)--(1.792,-.128);
+\draw(3.504,2.376)--(7.92,8.834);
+\draw(7.92,8.834)--(1.321,1.455);
+\draw(-.093,-.592)--(.131,-.075);
+\draw(.15,-.027)--(.128,-.025);
+\draw(.128,-.025)--(-.057,-.052);
+\draw(-.057,-.052)--(-.095,-.131);
+\draw(-.095,-.131)--(-.093,-.592);
+\draw(-.093,-.592)--(-.065,-.66);
+\draw(.189,-1.273)--(.229,-1.37);
+\draw(.229,-1.37)--(.909,-.758);
+\draw(.203,.032)--(0,0);
+\draw(0,0)--(.128,-.025);
+\draw(0,0)--(-.057,-.052);
+\draw(-.466,.377)--(-.131,-.075);
+\draw(-.099,-.117)--(-.085,-.098);
+\draw(-.085,-.098)--(-.016,.075);
+\draw(-.016,.075)--(-.066,.148);
+\draw(-.066,.148)--(-.466,.377);
+\draw(-.466,.377)--(-.539,.386);
+\draw(-1.196,.473)--(-1.301,.486);
+\draw(-1.301,.486)--(-1.111,-.408);
+\draw(-.074,-.192)--(0,0);
+\draw(0,0)--(-.085,-.098);
+\draw(0,0)--(-.016,.075);
+\draw(.559,.215)--(.604,.274);
+\draw(1.008,.8)--(1.072,.883);
+\draw(1.072,.883)--(.202,1.166);
+\draw(0,.151)--(.559,.215);
+\draw(-.052,.144)--(-.043,.123);
+\draw(-.043,.123)--(.073,-.024);
+\draw(.073,-.024)--(.161,-.017);
+\draw(.161,-.017)--(.559,.215);
+\draw(-.129,.16)--(0,0);
+\draw(0,0)--(-.043,.123);
+\draw(0,0)--(.073,-.024);
+\node[lb]at(-1.600,1.387){0};
+\node[lb]at(2.080,0.747){1};
+\node[lb]at(-0.373,-2.347){2};
+\node[lb]at(0.533,-2.773){3};
+\node[lb]at(-2.667,0.907){4};
+\node[lb]at(2.133,1.867){5};
+\node[lb]at(0.000,-0.160){6};
+\node[lb]at(-0.107,0.053){7};
+\node[lb]at(0.213,0.107){8};
+\end{scope}
+\node[font=\small]at(0,-3.65){(a)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[body,scale=1.6]
+\begin{scope}\clip(-2.45,-2.2)rectangle(2.45,2.35);
+\begin{scope}[eo]\cp{(-1.292,2.009)--(-1.286,1.999)--(-.21,.869)--(.266,.387)--(.712,-.06)--(.957,-.304)--(1.104,-.441)--(1.268,-.385)}\cp{(-.821,1.017)--(-.221,.116)--(.408,-.215)--(.748,-.342)--(1.274,-.485)--(1.714,-.474)--(1.558,-.376)--(-.816,1.014)}\cp{(-.967,-.905)--(2.385,.114)--(2.374,.114)--(.858,-.253)--(.202,-.424)--(-.408,-.587)--(-.742,-.676)--(-.934,-.736)}\cp{(-1.094,-2.123)--(-1.088,-2.113)--(-.648,-.616)--(-.468,.037)--(-.304,.647)--(-.215,.981)--(-.17,1.177)--(-.3,1.29)}\cp{(-2.385,-.429)--(.967,-1.421)--(.934,-1.26)--(.742,-.96)--(.408,-.782)--(-.111,-.505)--(-.202,-.47)--(-.858,-.245)--(-.864,-.244)}\cp{(.461,1.123)--(.473,.744)--(.493,.156)--(.509,.06)--(.641,-.62)--(.643,-.626)--(1.564,-1.851)--(.747,1.548)--(.624,1.439)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[blue!64](.211,.133)--(-.39,-.246)--(-.346,-.241)--(-.266,-.2)--(.21,.129)--cycle;\fill[blue!69](-.346,-.241)--(-.712,-.606)--(-.266,-.2)--cycle;\fill[blue!64](.211,.133)--(.21,.129)--(1.286,.199)--(1.292,.203)--cycle;\fill[blue!54](-1.268,-1.247)--(-1.104,-1.161)--(-.957,-.836)--(-.971,-.801)--(-1.057,-.86)--cycle;\fill[blue!68](-.39,-.246)--(-.67,-.477)--(-.971,-.801)--(-.957,-.836)--(-.712,-.606)--(-.346,-.241)--cycle;\fill[blue!41](-1.057,-.86)--(-.971,-.801)--(-.67,-.477)--cycle;\fill[blue!51](-.266,-.2)--(-.712,-.606)--(-.957,-.836)--(-1.104,-1.161)--(1.286,.199)--(.21,.129)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.268,-1.247)--(-1.104,-1.161)--(1.286,.199)--(1.292,.203)--(.211,.133)--(-.39,-.246)--(-.67,-.477)--(-1.057,-.86)}\cp{(-1.292,2.009)--(-1.286,1.999)--(-.21,.869)--(.266,.387)--(.712,-.06)--(.957,-.304)--(1.104,-.441)--(1.268,-.385)}\cp{(-.967,-.905)--(2.385,.114)--(2.374,.114)--(.858,-.253)--(.202,-.424)--(-.408,-.587)--(-.742,-.676)--(-.934,-.736)}\cp{(-1.094,-2.123)--(-1.088,-2.113)--(-.648,-.616)--(-.468,.037)--(-.304,.647)--(-.215,.981)--(-.17,1.177)--(-.3,1.29)}\cp{(-1.714,-.127)--(-1.558,-.179)--(-1.203,-.162)--(-.881,.038)--(-.382,.349)--(-.306,.41)--(.217,.865)--(.221,.87)--(.821,2.28)}\cp{(-2.385,-.429)--(.967,-1.421)--(.934,-1.26)--(.742,-.96)--(.408,-.782)--(-.111,-.505)--(-.202,-.47)--(-.858,-.245)--(-.864,-.244)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[red!47](.01,-.249)--(-.018,.461)--(-.036,.42)--(-.041,.33)--(.007,-.246)--cycle;\fill[red!66](-.217,1.346)--(-.446,1.721)--(-.454,1.537)--(-.246,1.247)--(-.209,1.241)--cycle;\fill[red!45](-.217,1.346)--(-.209,1.241)--(-.078,.818)--cycle;\fill[red!50](-.036,.42)--(-.169,.92)--(-.041,.33)--cycle;\fill[red!31](.01,-.249)--(.007,-.246)--(-.47,-1.213)--(-.47,-1.22)--cycle;\fill[red!54](-.018,.461)--(-.078,.818)--(-.209,1.241)--(-.246,1.247)--(-.169,.92)--(-.036,.42)--cycle;\fill[red!33](-.041,.33)--(-.169,.92)--(-.246,1.247)--(-.454,1.537)--(-.47,-1.213)--(.007,-.246)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.094,-2.123)--(-1.088,-2.113)--(-.648,-.616)--(-.468,.037)--(-.304,.647)--(-.215,.981)--(-.17,1.177)--(-.3,1.29)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[teal!46](-1.292,2.009)--(-1.286,1.999)--(1.104,-.441)--(1.268,-.385)--cycle;\fill[teal!22](-1.286,1.999)--(-.21,.869)--(.266,.387)--(.712,-.06)--(.957,-.304)--(1.104,-.441)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.47,-1.213)--(-.47,-1.22)--(.01,-.249)--(-.018,.461)--(-.078,.818)--(-.217,1.346)--(-.446,1.721)--(-.454,1.537)}\cp{(-1.292,2.009)--(-1.286,1.999)--(-.21,.869)--(.266,.387)--(.712,-.06)--(.957,-.304)--(1.104,-.441)--(1.268,-.385)}\cp{(-.967,-.905)--(2.385,.114)--(2.374,.114)--(.858,-.253)--(.202,-.424)--(-.408,-.587)--(-.742,-.676)--(-.934,-.736)}\cp{(-1.094,-2.123)--(-1.088,-2.113)--(-.648,-.616)--(-.468,.037)--(-.304,.647)--(-.215,.981)--(-.17,1.177)--(-.3,1.29)}\cp{(-1.714,-.127)--(-1.558,-.179)--(-1.203,-.162)--(-.881,.038)--(-.382,.349)--(-.306,.41)--(.217,.865)--(.221,.87)--(.821,2.28)}\cp{(.461,1.123)--(.473,.744)--(.493,.156)--(.509,.06)--(.641,-.62)--(.643,-.626)--(1.564,-1.851)--(.747,1.548)--(.624,1.439)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[orange!32](-.221,.116)--(.408,-.215)--(.382,-.179)--(.306,-.13)--(-.217,.117)--cycle;\fill[orange!57](.382,-.179)--(.881,-.313)--(.306,-.13)--cycle;\fill[orange!39](1.714,-.474)--(1.558,-.376)--(1.203,-.41)--(1.179,-.44)--(1.274,-.485)--cycle;\fill[orange!22](1.274,-.485)--(1.179,-.44)--(.748,-.342)--cycle;\fill[orange!42](-.221,.116)--(-.217,.117)--(-.816,1.014)--(-.821,1.017)--cycle;\fill[orange!43](.408,-.215)--(.748,-.342)--(1.179,-.44)--(1.203,-.41)--(.881,-.313)--(.382,-.179)--cycle;\fill[orange!63](.306,-.13)--(.881,-.313)--(1.203,-.41)--(1.558,-.376)--(-.816,1.014)--(-.217,.117)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.292,2.009)--(-1.286,1.999)--(-.21,.869)--(.266,.387)--(.712,-.06)--(.957,-.304)--(1.104,-.441)--(1.268,-.385)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[violet!69](2.385,.114)--(2.374,.114)--(-.934,-.736)--(-.967,-.905)--cycle;\fill[violet!41](2.374,.114)--(.858,-.253)--(.202,-.424)--(-.408,-.587)--(-.742,-.676)--(-.934,-.736)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.292,2.009)--(-1.286,1.999)--(-.21,.869)--(.266,.387)--(.712,-.06)--(.957,-.304)--(1.104,-.441)--(1.268,-.385)}\cp{(-.821,1.017)--(-.221,.116)--(.408,-.215)--(.748,-.342)--(1.274,-.485)--(1.714,-.474)--(1.558,-.376)--(-.816,1.014)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[olive!22](.036,.548)--(.041,.564)--(-.007,.744)--(-.01,.748)--(.018,.558)--cycle;\fill[olive!22](.209,.413)--(.246,.39)--(.169,.449)--(.036,.548)--(.018,.558)--(.078,.509)--cycle;\fill[olive!26](-.01,.748)--(-.007,.744)--(.47,1.528)--(.47,1.535)--cycle;\fill[olive!22](.036,.548)--(.169,.449)--(.041,.564)--cycle;\fill[olive!22](.246,.39)--(.454,.459)--(.47,1.528)--(-.007,.744)--(.041,.564)--(.169,.449)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.967,-.905)--(2.385,.114)--(2.374,.114)--(.858,-.253)--(.202,-.424)--(-.408,-.587)--(-.742,-.676)--(-.934,-.736)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[magenta!56](-1.094,-2.123)--(-1.088,-2.113)--(-.17,1.177)--(-.3,1.29)--cycle;\fill[magenta!28](-1.088,-2.113)--(-.648,-.616)--(-.468,.037)--(-.304,.647)--(-.215,.981)--(-.17,1.177)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.268,-1.247)--(-1.104,-1.161)--(1.286,.199)--(1.292,.203)--(.211,.133)--(-.39,-.246)--(-.67,-.477)--(-1.057,-.86)}\cp{(-.967,-.905)--(2.385,.114)--(2.374,.114)--(.858,-.253)--(.202,-.424)--(-.408,-.587)--(-.742,-.676)--(-.934,-.736)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[brown!37](.253,-.387)--(.215,-.408)--(.304,-.371)--(.457,-.305)--(.474,-.295)--(.402,-.322)--cycle;\fill[brown!52](.653,-.366)--(.648,-.366)--(1.088,-1.171)--(1.094,-1.175)--cycle;\fill[brown!45](.457,-.305)--(.468,-.317)--(.648,-.366)--(.653,-.366)--(.474,-.295)--cycle;\fill[brown!32](.457,-.305)--(.304,-.371)--(.468,-.317)--cycle;\fill[brown!22](.215,-.408)--(.17,-.622)--(1.088,-1.171)--(.648,-.366)--(.468,-.317)--(.304,-.371)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.292,2.009)--(-1.286,1.999)--(-.21,.869)--(.266,.387)--(.712,-.06)--(.957,-.304)--(1.104,-.441)--(1.268,-.385)}\cp{(-.01,.748)--(.018,.558)--(.078,.509)--(.209,.413)--(.246,.39)--(.454,.459)--(.47,1.528)--(.47,1.535)}\cp{(-1.094,-2.123)--(-1.088,-2.113)--(-.648,-.616)--(-.468,.037)--(-.304,.647)--(-.215,.981)--(-.17,1.177)--(-.3,1.29)}\cp{(-1.564,-.36)--(-.643,-.383)--(-.492,-.263)--(-.48,-.187)--(-.462,-.026)--(-.461,.018)--(-.624,.164)--(-1.558,-.357)}\fill[cyan!68](-1.714,-.127)--(-1.274,-.123)--(-.748,.122)--(-.408,.333)--(.221,.87)--(.821,2.28)--cycle;\fill[cyan!22](-.382,.349)--(-.306,.41)--(.217,.865)--(.221,.87)--(-.408,.333)--cycle;\fill[cyan!48](-1.274,-.123)--(-1.179,-.147)--(-.748,.122)--cycle;\fill[cyan!22](-1.714,-.127)--(-1.558,-.179)--(-1.203,-.162)--(-1.179,-.147)--(-1.274,-.123)--cycle;\fill[cyan!22](-.382,.349)--(-.408,.333)--(-.748,.122)--(-1.179,-.147)--(-1.203,-.162)--(-.881,.038)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.967,-.905)--(2.385,.114)--(2.374,.114)--(.858,-.253)--(.202,-.424)--(-.408,-.587)--(-.742,-.676)--(-.934,-.736)}\cp{(-1.094,-2.123)--(-1.088,-2.113)--(-.648,-.616)--(-.468,.037)--(-.304,.647)--(-.215,.981)--(-.17,1.177)--(-.3,1.29)}\cp{(.17,-.622)--(1.088,-1.171)--(1.094,-1.175)--(.653,-.366)--(.474,-.295)--(.402,-.322)--(.253,-.387)--(.215,-.408)}\cp{(-1.564,-.36)--(-.643,-.383)--(-.492,-.263)--(-.48,-.187)--(-.462,-.026)--(-.461,.018)--(-.624,.164)--(-1.558,-.357)}\fill[lime!69](.268,-.709)--(.744,-1.041)--(.717,-.948)--cycle;\fill[lime!55](-2.385,-.429)--(.967,-1.421)--(.744,-1.041)--(.268,-.709)--(-.084,-.52)--(-.864,-.244)--cycle;\fill[lime!46](-.111,-.505)--(-.084,-.52)--(.268,-.709)--(.717,-.948)--(.742,-.96)--(.408,-.782)--cycle;\fill[lime!53](-.111,-.505)--(-.202,-.47)--(-.858,-.245)--(-.864,-.244)--(-.084,-.52)--cycle;\fill[lime!56](.967,-1.421)--(.934,-1.26)--(.742,-.96)--(.717,-.948)--(.744,-1.041)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-.47,-1.213)--(-.47,-1.22)--(.01,-.249)--(-.018,.461)--(-.078,.818)--(-.217,1.346)--(-.446,1.721)--(-.454,1.537)}\cp{(-1.094,-2.123)--(-1.088,-2.113)--(-.648,-.616)--(-.468,.037)--(-.304,.647)--(-.215,.981)--(-.17,1.177)--(-.3,1.29)}\cp{(-.567,-.328)--(-.158,-.511)--(.158,-.436)--(.567,-.328)--(.521,.119)--(.299,.355)--(0,.655)--(-.364,.392)--(-.457,.081)}\fill[pink!33](-.462,-.026)--(-.461,.018)--(-.473,-.078)--(-.493,-.243)--(-.492,-.263)--(-.48,-.187)--cycle;\fill[pink!58](-.643,-.383)--(-.641,-.378)--(-1.558,-.357)--(-1.564,-.36)--cycle;\fill[pink!47](-.493,-.243)--(-.473,-.078)--(-.509,-.247)--cycle;\fill[pink!33](-.493,-.243)--(-.509,-.247)--(-.641,-.378)--(-.643,-.383)--(-.492,-.263)--cycle;\fill[pink!55](-.461,.018)--(-.624,.164)--(-1.558,-.357)--(-.641,-.378)--(-.509,-.247)--(-.473,-.078)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.292,2.009)--(-1.286,1.999)--(-.21,.869)--(.266,.387)--(.712,-.06)--(.957,-.304)--(1.104,-.441)--(1.268,-.385)}\cp{(-.967,-.905)--(2.385,.114)--(2.374,.114)--(.858,-.253)--(.202,-.424)--(-.408,-.587)--(-.742,-.676)--(-.934,-.736)}\cp{(-.01,.748)--(.018,.558)--(.078,.509)--(.209,.413)--(.246,.39)--(.454,.459)--(.47,1.528)--(.47,1.535)}\cp{(.17,-.622)--(1.088,-1.171)--(1.094,-1.175)--(.653,-.366)--(.474,-.295)--(.402,-.322)--(.253,-.387)--(.215,-.408)}\fill[purple!48](.48,.586)--(.53,1.165)--(.462,1.095)--cycle;\fill[purple!62](.48,.586)--(.492,.187)--(.643,-.626)--(1.564,-1.851)--(.747,1.548)--(.53,1.165)--cycle;\fill[purple!22](.493,.156)--(.492,.187)--(.48,.586)--(.462,1.095)--(.461,1.123)--(.473,.744)--cycle;\fill[purple!22](.493,.156)--(.509,.06)--(.641,-.62)--(.643,-.626)--(.492,.187)--cycle;\fill[purple!39](.53,1.165)--(.747,1.548)--(.624,1.439)--(.461,1.123)--(.462,1.095)--cycle;\end{scope}
+\begin{scope}[eo]\cp{(-1.714,-.127)--(-1.558,-.179)--(-1.203,-.162)--(-.881,.038)--(-.382,.349)--(-.306,.41)--(.217,.865)--(.221,.87)--(.821,2.28)}\cp{(-2.385,-.429)--(.967,-1.421)--(.934,-1.26)--(.742,-.96)--(.408,-.782)--(-.111,-.505)--(-.202,-.47)--(-.858,-.245)--(-.864,-.244)}\cp{(.461,1.123)--(.473,.744)--(.493,.156)--(.509,.06)--(.641,-.62)--(.643,-.626)--(1.564,-1.851)--(.747,1.548)--(.624,1.439)}\fill[gray!67](0,.655)--(-.364,.392)--(-.457,.081)--(0,0)--(.299,.355)--cycle;\fill[gray!52](-.158,-.511)--(.158,-.436)--(0,0)--(-.457,.081)--(-.567,-.328)--cycle;\fill[gray!63](.521,.119)--(.299,.355)--(0,0)--(.158,-.436)--(.567,-.328)--cycle;\end{scope}
+\draw(-.474,-.369)--(-.48,-.375);
+\draw(-.464,-.38)--(-.459,-.376);
+\draw(1.074,.186)--(1.286,.199);
+\draw(1.286,.199)--(1.292,.203);
+\draw(1.292,.203)--(1.074,.189);
+\draw(-1.268,-1.247)--(-1.104,-1.161);
+\draw(-1.104,-1.161)--(-.963,-.85);
+\draw(-1.018,-.834)--(-1.057,-.86);
+\draw(-1.057,-.86)--(-1.268,-1.247);
+\draw(-.516,-.35)--(-.527,-.359);
+\draw(-1.027,-.831)--(-1.057,-.86);
+\draw(-1.104,-1.161)--(-.835,-1.008);
+\draw(-.748,-.959)--(-.696,-.929);
+\draw(1.097,.092)--(1.286,.199);
+\draw(-.217,1.346)--(-.446,1.721);
+\draw(-.446,1.721)--(-.454,1.537);
+\draw(-.454,1.537)--(-.255,1.259);
+\draw(-.213,1.298)--(-.217,1.346);
+\draw(-.206,1.305)--(-.217,1.346);
+\draw(-.083,.595)--(-.085,.603);
+\draw(-.098,.592)--(-.096,.586);
+\draw(-.376,-1.023)--(-.47,-1.213);
+\draw(-.47,-1.213)--(-.47,-1.22);
+\draw(-.47,-1.22)--(-.373,-1.024);
+\draw(-.045,.622)--(-.047,.636);
+\draw(-.454,1.537)--(-.456,1.227);
+\draw(-.456,1.128)--(-.457,1.067);
+\draw(-.469,-.996)--(-.47,-1.213);
+\draw(-1.292,2.009)--(-1.286,1.999);
+\draw(-1.286,1.999)--(-.356,1.05);
+\draw(-.231,.922)--(1.104,-.441);
+\draw(1.104,-.441)--(1.268,-.385);
+\draw(1.268,-.385)--(-.211,.998);
+\draw(-.34,1.119)--(-1.292,2.009);
+\draw(-1.286,1.999)--(-.361,1.028);
+\draw(-.237,.897)--(-.21,.869);
+\draw(-.21,.869)--(.121,.534);
+\draw(.316,.337)--(.712,-.06);
+\draw(.712,-.06)--(.957,-.304);
+\draw(.957,-.304)--(1.104,-.441);
+\draw(.557,-.226)--(.565,-.228);
+\draw(.561,-.211)--(.555,-.209);
+\draw(1.714,-.474)--(1.558,-.376);
+\draw(1.558,-.376)--(1.217,-.409);
+\draw(1.231,-.465)--(1.274,-.485);
+\draw(1.274,-.485)--(1.714,-.474);
+\draw(1.233,-.474)--(1.274,-.485);
+\draw(-.698,.838)--(-.816,1.014);
+\draw(-.816,1.014)--(-.821,1.017);
+\draw(-.821,1.017)--(-.7,.835);
+\draw(.562,-.272)--(.574,-.277);
+\draw(1.558,-.376)--(1.29,-.219);
+\draw(1.205,-.169)--(1.152,-.138);
+\draw(-.628,.904)--(-.816,1.014);
+\draw(2.385,.114)--(2.374,.114);
+\draw(2.374,.114)--(1.088,-.216);
+\draw(.914,-.261)--(-.934,-.736);
+\draw(-.934,-.736)--(-.967,-.905);
+\draw(-.967,-.905)--(.97,-.316);
+\draw(1.139,-.265)--(2.385,.114);
+\draw(2.374,.114)--(1.071,-.201);
+\draw(.896,-.243)--(.858,-.253);
+\draw(.858,-.253)--(.402,-.372);
+\draw(.134,-.442)--(-.408,-.587);
+\draw(-.408,-.587)--(-.742,-.676);
+\draw(-.742,-.676)--(-.934,-.736);
+\draw(.023,.633)--(.022,.634);
+\draw(.004,.652)--(.005,.651);
+\draw(.018,.784)--(.47,1.528);
+\draw(.47,1.528)--(.47,1.535);
+\draw(.47,1.535)--(.014,.787);
+\draw(.389,.437)--(.454,.459);
+\draw(.454,.459)--(.47,1.528);
+\draw(-1.094,-2.123)--(-1.088,-2.113);
+\draw(-1.088,-2.113)--(-.731,-.834);
+\draw(-.683,-.661)--(-.17,1.177);
+\draw(-.17,1.177)--(-.3,1.29);
+\draw(-.3,1.29)--(-.759,-.682);
+\draw(-.799,-.854)--(-1.094,-2.123);
+\draw(-1.088,-2.113)--(-.71,-.827);
+\draw(-.659,-.654)--(-.648,-.616);
+\draw(-.648,-.616)--(-.523,-.162);
+\draw(-.45,.105)--(-.304,.647);
+\draw(-.304,.647)--(-.215,.981);
+\draw(-.215,.981)--(-.17,1.177);
+\draw(.67,-.407)--(1.088,-1.171);
+\draw(1.088,-1.171)--(1.094,-1.175);
+\draw(1.094,-1.175)--(.675,-.406);
+\draw(.537,-.336)--(.538,-.336);
+\draw(.562,-.33)--(.561,-.329);
+\draw(.184,-.555)--(.17,-.622);
+\draw(.17,-.622)--(1.088,-1.171);
+\draw(-1.714,-.127)--(-1.274,-.123);
+\draw(-1.274,-.123)--(-.748,.122);
+\draw(-.748,.122)--(-.542,.25);
+\draw(-.382,.355)--(-.013,.67);
+\draw(.469,1.453)--(.821,2.28);
+\draw(.821,2.28)--(-.259,1.254);
+\draw(-.323,1.194)--(-.371,1.148);
+\draw(-.426,1.096)--(-1.714,-.127);
+\draw(-.382,.349)--(-.306,.41);
+\draw(-.306,.41)--(-.011,.667);
+\draw(-.385,.347)--(-.382,.349);
+\draw(-1.274,-.123)--(-1.181,-.147);
+\draw(-1.158,-.134)--(-.748,.122);
+\draw(-1.714,-.127)--(-1.558,-.179);
+\draw(-1.558,-.179)--(-1.21,-.163);
+\draw(-1.146,-.127)--(-.881,.038);
+\draw(-.881,.038)--(-.543,.249);
+\draw(-.385,.347)--(-.382,.349);
+\draw(.268,-.709)--(.744,-1.041);
+\draw(.744,-1.041)--(.718,-.95);
+\draw(.695,-.936)--(.268,-.709);
+\draw(-2.385,-.429)--(-.957,-.852);
+\draw(-.872,-.876)--(-.809,-.895);
+\draw(-.736,-.917)--(.967,-1.421);
+\draw(.967,-1.421)--(.744,-1.041);
+\draw(.268,-.709)--(.055,-.594);
+\draw(-.116,-.509)--(-.573,-.347);
+\draw(-1.493,-.32)--(-2.385,-.429);
+\draw(-.111,-.505)--(-.108,-.507);
+\draw(.683,-.929)--(.408,-.782);
+\draw(.408,-.782)--(.056,-.594);
+\draw(-.108,-.507)--(-.111,-.505);
+\draw(-.111,-.505)--(-.202,-.47);
+\draw(-.202,-.47)--(-.572,-.343);
+\draw(.967,-1.421)--(.934,-1.26);
+\draw(.934,-1.26)--(.746,-.966);
+\draw(-.688,-.377)--(-1.558,-.357);
+\draw(-1.558,-.357)--(-1.564,-.36);
+\draw(-1.564,-.36)--(-.689,-.381);
+\draw(-.559,-.297)--(-.56,-.297);
+\draw(-.567,-.322)--(-.566,-.321);
+\draw(-.573,.118)--(-.624,.164);
+\draw(-.624,.164)--(-1.558,-.357);
+\draw(.48,.586)--(.53,1.165);
+\draw(.53,1.165)--(.464,1.096);
+\draw(.463,1.069)--(.48,.586);
+\draw(.48,.586)--(.487,.345);
+\draw(.499,.154)--(.587,-.323);
+\draw(1.024,-1.133)--(1.564,-1.851);
+\draw(1.564,-1.851)--(1.216,-.403);
+\draw(1.195,-.317)--(1.18,-.253);
+\draw(1.162,-.179)--(.747,1.548);
+\draw(.747,1.548)--(.53,1.165);
+\draw(.493,.156)--(.493,.16);
+\draw(.463,1.056)--(.473,.744);
+\draw(.473,.744)--(.487,.346);
+\draw(.493,.16)--(.493,.156);
+\draw(.493,.156)--(.509,.06);
+\draw(.509,.06)--(.583,-.324);
+\draw(.747,1.548)--(.624,1.439);
+\draw(.624,1.439)--(.464,1.129);
+\draw(0,.655)--(-.147,.549);
+\draw(-.375,.354)--(-.457,.081);
+\draw(-.457,.081)--(0,0);
+\draw(0,0)--(.299,.355);
+\draw(.299,.355)--(0,.655);
+\draw(-.119,-.502)--(.158,-.436);
+\draw(.158,-.436)--(0,0);
+\draw(-.457,.081)--(-.567,-.328);
+\draw(-.567,-.328)--(-.402,-.402);
+\draw(.494,.148)--(.299,.355);
+\draw(.158,-.436)--(.567,-.328);
+\draw(.567,-.328)--(.549,-.147);
+\node[lb]at(-0.997,-0.997){0};
+\node[lb]at(-0.347,1.387){1};
+\node[lb]at(1.127,-0.347){2};
+\node[lb]at(1.387,-0.390){3};
+\node[lb]at(-0.823,-0.780){4};
+\node[lb]at(0.260,0.823){5};
+\node[lb]at(-0.260,1.127){6};
+\node[lb]at(0.563,-0.650){7};
+\node[lb]at(-0.780,0.390){8};
+\node[lb]at(0.043,-0.867){9};
+\node[lb]at(-0.823,-0.173){10};
+\node[lb]at(0.737,0.477){11};
+\node[lb]at(0.000,0.000){12};
+\end{scope}
+\node[font=\small]at(0,-2.7375){(b)};
+\end{tikzpicture}
+\caption{Orthogonal projections along $(1,1,1)$, seen from the side of $(-1,-1,-1)$. (a) The central part of the lock of nine bodies, inside a circle of radius $3.2$. (b) The lock of thirteen bodies.}
+\label{fig:nine}
+\end{figure}
+
+Figure~\ref{fig:nine}(a) shows the central part of this lock. The bodies $0,1,2$ have diameter $45.536$, the bodies $3,4,5$ have diameter $19.313$, and the bodies $6,7,8$ have diameter $3.058$.
+
+\begin{proposition}\label{prop:slices}
+Let $K$ be body $1$ of the lock of nine bodies, and let $f=(45,-357,-428)$ and $\lambda=65$.
+\begin{enumerate}
+\item[(i)] The body $K_1=K\cap\{f\cdot x\ge65\}$ and the other eight bodies form a lock.
+\item[(ii)] For every $m\ge1$ these nine bodies together with the $m$ slabs of equal depth into which the planes $f\cdot x=\mathrm{const}$ divide $K\cap\{65-\frac{65}{256}\le f\cdot x\le65\}$ form a lock of $9+m$ bodies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) is again a check of $255$ certificates in integer arithmetic. For (ii) we verify the hypotheses of Theorem~\ref{thm:slices} with the bodies $4,6,8$ in the role of $B_1,B_2,B_3$. The normals into $K$ and the weights are
+\[
+n_1=(-22,-12,-8),\quad n_2=(5,-21,-14),\quad n_3=(24,4,-10),\qquad (w_1,w_2,w_3)=(\tfrac{50}3,\tfrac{31}3,15),
+\]
+and $\sum w_in_i=f$. The points
+\[
+Q_1=\tfrac{(3310564845,\,-4563208349,\,2900525856)}{8255626650},\qquad Q_2=\tfrac{(465,\,-421,\,-51)}{2970},\qquad Q_3=\tfrac{(1769,\,-3081,\,1944)}{5346}
+\]
+lie on the three planes, and $f\cdot Q_i=65$. They satisfy $f\cdot\sum w_iQ_i\times n_i=0$, so $p=p(0,65)$ is given by the formula in the proof of Theorem~\ref{thm:slices}. With $s_0=\frac{65}{256}$ all conditions on $Q_i-sv_i$ and on $p(s,l)$ in that proof are strict linear inequalities in $(s,l)$. It suffices to check them at the four corners of the square $0\le s\le s_0$, $65-s_0\le l\le65$, and they hold there. So the proof of Theorem~\ref{thm:slices} applies to every $m$ with $\varepsilon=s_0/m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:B}]
+For $n=8$ this is Theorem~\ref{thm:A}, for $n=9$ Proposition~\ref{prop:nine}, and for $n=9+m$ with $m\ge1$ Proposition~\ref{prop:slices}.
+\end{proof}
+
+\subsection*{Thirteen bodies}
+
+There are also locks with more symmetry. Let $G$ be the rotation group of a regular tetrahedron, of order $12$, which consists of the maps $(x_1,x_2,x_3)\mapsto(\epsilon_1x_i,\epsilon_2x_j,\epsilon_3x_k)$ with $(i,j,k)$ a cyclic permutation of $(1,2,3)$ and signs with $\epsilon_1\epsilon_2\epsilon_3=1$. Let $P$ be the polytope cut out by the nine half-spaces of Table~\ref{tab:thirteen}, and let $P_0$ be the polytope cut out by the twelve images under $G$ of the half-space $245912x_1-769889x_2-588896x_3\ge-446551$, the opposite of the last one in the left column.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r@{\hspace{2.5em}}r}
+$a,\ b,\ c\mid h$ & $a,\ b,\ c\mid h$\\[1pt]\hline\rule{0pt}{2.6ex}%
+$-285274,\ 699383,\ 655349\mid446252$ & $-975547,\ -153312,\ -157489\mid298374$\\
+$-699383,\ -655349,\ 285274\mid-446252$ & $-370866,\ -892954,\ -255129\mid-581694$\\
+$711266,\ 37355,\ -701929\mid492828$ & $-157489,\ -975547,\ 153312\mid-298374$\\
+$-701929,\ -711266,\ 37355\mid-492828$ & $-876628,\ 0,\ 481169\mid0$\\
+$245912,\ -769889,\ -588896\mid-446551$ &
+\end{tabular}
+\caption{The nine half-spaces $ax_1+bx_2+cx_3\le h$ of the polytope $P$. The planes of the five in the left column contain its contact polygons.}
+\label{tab:thirteen}
+\end{table}
+
+\begin{proposition}\label{prop:thirteen}
+The twelve images of $P$ under $G$ and the polytope $P_0$ form a lock of thirteen bodies.
+\end{proposition}
+
+\begin{proof}
+By computation. The supplementary data contain a separating plane for each of the $78$ pairs and certificates for all $2^{12}-1=4095$ splits.
+\end{proof}
+
+The lock is shown in Figure~\ref{fig:nine}(b). Twelve equivalent bodies around a central one is the arrangement that Fejes T\'oth and Heppes \cite{FTH} used for single bodies.
+
+\section{Five bodies}\label{sec:five}
+
+In this section we prove Theorem~\ref{thm:C}. Both parts follow from the next statement about five convex sets and ten planes.
+
+\begin{theorem}\label{thm:five}
+There are no five convex sets $A,B,C,D,E$ in $\R^3$ with affine functions $\varphi_{XY}=-\varphi_{YX}$ for all pairs $X\ne Y$ such that $\varphi_{XY}\ge0$ on $X$ and the following two conditions hold.
+\begin{enumerate}
+\item[(P1)] For every $X$ there are numbers $c_{XY}>0$ such that the functions $\beta^X_Y=c_{XY}\varphi_{XY}$ satisfy $\sum_{Y\ne X}\beta^X_Y=1$ identically.
+\item[(P2)] For every pair $X,Y$ there is a point $p_{XY}=p_{YX}$ in $X\cap Y$ such that $\varphi_{XY}(p_{XY})=0$, and $\varphi_{XZ}(p_{XY})>0$ and $\varphi_{YZ}(p_{XY})>0$ for the three other sets $Z$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem \ref{thm:C} from Theorem \ref{thm:five}]
+(a) Suppose that each of five bodies has a force balance. We take all normals of length $1$. As in the proof of Proposition~\ref{prop:four} the force balance of $X$ uses at least four different normals, so it has marks on contacts with all four other bodies, and the four normals are different. In particular every pair $X,Y$ has a unique separating plane. Let $N_{XY}$ be its unit normal pointing out of $X$ and $\varphi_{XY}(x)=h_{XY}-N_{XY}\cdot x$ the affine function that vanishes on it and is $\ge0$ on $X$. Since $N_{YX}=-N_{XY}$, we have $\varphi_{YX}=-\varphi_{XY}$. Let $c_{XY}$ be the sum of the weights in the force balance of $X$ that belong to the plane of $X$ and $Y$. Then $\sum_Yc_{XY}N_{XY}=0$, so $\sum_Yc_{XY}\varphi_{XY}$ is constant. The constant is positive, since all $\varphi_{XY}$ are positive at interior points of $X$. After division by it we have (P1).
+
+For (P2) let $p_{XY}$ be a mark on the contact of $X$ and $Y$, the centre of a disc $D_0\subset X\cap Y$. Suppose that $\varphi_{XZ}(p_{XY})=0$ for some $Z\ne X,Y$. As $\varphi_{XZ}\ge0$ on $D_0$ and $\varphi_{XZ}$ vanishes at the centre, it vanishes on $D_0$. Then the planes of $XZ$ and $XY$ coincide, and $N_{XZ}=N_{XY}$, since $X$ lies on one side. But the four normals of $X$ are different. The proof for $\varphi_{YZ}$ is the same. So (P1) and (P2) hold, which contradicts Theorem~\ref{thm:five}.
+
+(b) Suppose that no member of a configuration of five convex objects with non-empty, pairwise disjoint interiors can be translated to infinity. By \cite[Lemma~8]{SS94} there are then five bounded tetrahedra $A,\dots,E$ cut out by ten planes, one for each pair, such that the two facets in each plane meet in a polygon; so they have a common point in their relative interiors. A tetrahedron has a positive relation between its four facet normals, and as in (a) this gives (P1). The common points of the facets give (P2). Again this contradicts Theorem~\ref{thm:five}.
+\end{proof}
+
+For the rest of the section we assume that five sets as in Theorem~\ref{thm:five} exist, and we derive a contradiction. All points $p_{XY}$ are those of (P2). On $X$ all $\beta^X_Y$ are $\ge0$. The \emph{anticone} $X_Y$ is the set of points where $\beta^X_Z<0$ for the three $Z\ne X,Y$. It is convex, and $\beta^X_Y>1$ on it. The name and the notation are those of \cite{SS94}. By (P2), if $Y$ is neither $U$ nor $V$, then
+\begin{equation}\label{eq:neg}
+\varphi_{YU}<0\ \text{ and }\ \varphi_{YV}<0\quad\text{at }p_{UV}.
+\end{equation}
+
+\begin{lemma}\label{lem:signs}
+Let $\{U,V\}$ and $\{X,Y,Z\}$ be complementary and $p=p_{UV}$. Then $\varphi_{XY},\varphi_{YZ},\varphi_{ZX}$ are all positive at $p$, and we write $[XYZ]$, or they are all negative, and we write $[XZY]$. If $[XYZ]$, then $p$ lies in the anticones $X_Y$, $Y_Z$ and $Z_X$.
+\end{lemma}
+
+\begin{proof}
+All functions are taken at $p$. By \eqref{eq:neg}, $\beta^X_U,\beta^X_V<0$, so $\beta^X_Y+\beta^X_Z>1$ by (P1). The same holds for $Y$ and $Z$. Suppose $\varphi_{XY}\ge0$. Then $\beta^Y_X\le0$, so $\varphi_{YZ}>0$, so $\beta^Z_Y<0$, so $\varphi_{ZX}>0$, so $\beta^X_Z<0$, so $\varphi_{XY}>0$. If $\varphi_{XY}<0$, then $\varphi_{XZ}>0$, and the same argument with $Y$ and $Z$ exchanged shows that $\varphi_{XZ},\varphi_{ZY},\varphi_{YX}$ are positive. If $[XYZ]$, then $\beta^X_U,\beta^X_V,\beta^X_Z<0$, so $p\in X_Y$. The other two follow by rotation of the letters.
+\end{proof}
+
+So $[XYZ]$, $[YZX]$ and $[ZXY]$ mean the same, and exactly one of $[XYZ]$ and $[XZY]$ holds for any three letters.
+
+\begin{lemma}\label{lem:anticones}
+Let $I$ be a set of letters different from $X$, and for each $Y\in I$ let $v_Y$ be a point of $X_Y$.
+\begin{enumerate}
+\item[(i)] The points $v_Y$ are affinely independent.
+\item[(ii)] If a point $x\in X$ lies in the affine hull of the $v_Y$, then $I$ consists of all four letters different from $X$, and $x$ is a convex combination of the $v_Y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i) suppose $\sum m_Yv_Y=0$ with $\sum m_Y=0$ and not all $m_Y=0$. For (ii) let $x=\sum m_Yv_Y$ with $\sum m_Y=1$. Let $J=\{Y\in I:m_Y<0\}$. In both cases $J\ne I$, and in case (i) $J\ne\emptyset$. Suppose $J\ne\emptyset$ and put $\tau=\sum_{Y\in J}\beta^X_Y$. If $Z\in I\setminus J$, then $\tau(v_Z)<0$. If $Y\in J$, then $\tau(v_Y)=1-\sum_{Z\notin J}\beta^X_Z(v_Y)>1$. So $\sum m_Y\tau(v_Y)<0$. In case (i) this sum is $0$, since $\tau$ is affine, a contradiction. In case (ii) it is $\tau(x)\ge0$, a contradiction. So in case (ii) all $m_Y\ge0$. If a letter $W\ne X$ were not in $I$, then $\beta^X_W(x)=\sum m_Y\beta^X_W(v_Y)<0$, which is impossible for $x\in X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:five}]
+\emph{Step 1: every one of the five sets has an anticone that contains none of the ten points.} Suppose that each of the four anticones of one set, which we call $E$, contains one of the points. A point of $E$ lies in no anticone of $E$, so these points are of the form $p_{UV}$ with $U,V\ne E$. By Lemma~\ref{lem:signs}, $p_{UV}$ lies in $E_Y$ if and only if $[EYZ]$, where $\{Y,Z\}$ is the complement of $\{U,V,E\}$. Draw an arrow $Y\to Z$ if $[EYZ]$. This gives a tournament on $A,B,C,D$ in which every vertex has an outgoing arrow. So it has a directed cycle, and hence a directed triangle. We name the letters so that the triangle is $B\to C\to D\to B$ and the fourth vertex has the arrow $A\to D$. So $[EBC]$, $[ECD]$, $[EDB]$, $[EAD]$, and
+\[
+p_{AD}\in E_B,\quad p_{AB}\in E_C,\quad p_{AC}\in E_D,\quad p_{BC}\in E_A .
+\]
+By Lemma~\ref{lem:anticones}(i) the affine hull of these four points is $\R^3$, so by (ii) the point $p_{BE}$ of $E$ is a convex combination of them. Consider $\gamma=\beta^D_B+\beta^D_E=1-\beta^D_A-\beta^D_C$.
+\begin{itemize}
+\item At $p_{AD}$ both $\beta^D_B$ and $\beta^D_E$ are positive by (P2), so $\gamma>0$.
+\item At $p_{AB}$, $p_{AC}$ and $p_{BC}$ both $\varphi_{DA}$ and $\varphi_{DC}$ are negative, by $[ECD]$ for $\varphi_{DC}$ at $p_{AB}$, by $[EAD]$ for $\varphi_{DA}$ at $p_{BC}$, and by \eqref{eq:neg} otherwise. So $\gamma>1$.
+\item At $p_{BE}$ we have $\varphi_{DB}<0$ and $\varphi_{DE}<0$ by \eqref{eq:neg}, so $\gamma<0$.
+\end{itemize}
+But $\gamma$ is affine and positive at the first four points, so it is positive at $p_{BE}$, a contradiction.
+
+\emph{Step 2: the empty anticones form a five-cycle.} For each $X$ choose a letter $\pi(X)$ such that $X_{\pi(X)}$ contains none of the ten points. By Lemma~\ref{lem:signs}, $[X\,\pi(X)\,Z]$ is false, so $[\pi(X)\,X\,Z]$ holds for every third letter $Z$. If $\pi(X)=Y$ and $\pi(Y)=X$, then $[YXZ]$ and $[XYZ]$, a contradiction. If $\pi(X)=\pi(Y)=W$ with $X\ne Y$, then $[WXY]$ and $[WYX]$, a contradiction. So $\pi$ is a permutation of five letters without fixed points and without cycles of length $2$, and hence a cycle of length $5$. We name the letters so that $\pi$ maps $A\to B\to C\to D\to E\to A$. Then for all $Z$
+\[
+[BAZ],\quad[CBZ],\quad[DCZ],\quad[EDZ],\quad[AEZ].
+\]
+With Lemma~\ref{lem:signs} we read off the following memberships.
+\begin{center}\small
+\begin{tabular}{c|cccccc}
+point & $p_{AB}$ & $p_{AC}$ & $p_{AD}$ & $p_{AE}$ & $p_{BD}$ & $p_{CD}$\\
+triple & $[EDC]$ & $[EDB]$ & $[CBE]$ & $[CBD]$ & $[AEC]$ & $[BAE]$\\
+lies in & $E_D$ & $E_D$, $B_E$ & $E_C$, $B_E$ & $B_D$ & $E_C$ & $B_A$, $E_B$
+\end{tabular}
+\end{center}
+
+\emph{Step 3: the plane through $p_{AB}$, $p_{AE}$, $p_{CD}$.} By Lemma~\ref{lem:anticones} the following holds for each of the five sets $X$.
+
+($*$) \emph{Three points of three different anticones of $X$ and a point of $X$ are affinely independent.}
+
+Let $\eta$ be a non-constant affine function that vanishes at $p_{AB}$, $p_{AE}$, $p_{CD}$, and let $H$ be the plane $\eta=0$.
+
+(i) \emph{$\eta(p_{AC})$ and $\eta(p_{AD})$ are not $0$ and have the same sign.} Otherwise $H$ contains a point $m$ of the segment from $p_{AC}$ to $p_{AD}$. Then $m\in B_E$, $p_{AE}\in B_D$, $p_{CD}\in B_A$ and $p_{AB}\in B$ lie in $H$, against ($*$).
+
+(ii) \emph{$\eta(p_{AD})$ and $\eta(p_{BD})$ are not $0$ and have the same sign.} Otherwise $H$ contains a point $m$ of the segment from $p_{AD}$ to $p_{BD}$. Then $m\in E_C$, $p_{AB}\in E_D$, $p_{CD}\in E_B$ and $p_{AE}\in E$ lie in $H$, against ($*$).
+
+(iii) So $\eta(p_{AC})$ and $\eta(p_{BD})$ have the same sign. Five points of $\R^3$ are affinely dependent, so
+\[
+\kappa_1p_{AB}+\kappa_2p_{AE}+\kappa_3p_{CD}+\mu\,p_{AC}=\nu\,p_{BD},\qquad\kappa_1+\kappa_2+\kappa_3+\mu=\nu,
+\]
+with coefficients that are not all $0$. Applying $\eta$ gives $\mu\,\eta(p_{AC})=\nu\,\eta(p_{BD})$, so $\mu\nu\ge0$. Hence $\kappa_1\mu\ge0$ or $\kappa_1\nu\le0$, since otherwise $\mu\nu<0$.
+
+If $\kappa_1\mu\ge0$, then $\kappa_1p_{AB}+\mu\,p_{AC}=(\kappa_1+\mu)m$ with a point $m$ of the segment from $p_{AB}$ to $p_{AC}$, so $m\in E_D$. This gives an affine relation between $m$, $p_{CD}\in E_B$, $p_{BD}\in E_C$ and $p_{AE}\in E$. Its coefficients $\kappa_1+\mu,\kappa_3,-\nu,\kappa_2$ are not all $0$, since $\kappa_1+\mu=0$ only if $\kappa_1=\mu=0$. This contradicts ($*$).
+
+If $\kappa_1\nu\le0$, then $\kappa_1p_{AB}-\nu\,p_{BD}=(\kappa_1-\nu)m$ with a point $m$ of the segment from $p_{AB}$ to $p_{BD}$, so $m\in B$. In the same way this gives an affine relation between $m$, $p_{AE}\in B_D$, $p_{CD}\in B_A$ and $p_{AC}\in B_E$ with coefficients that are not all $0$, against ($*$).
+\end{proof}
+
+\section{Six bodies with three perpendicular half-turns}\label{sec:six}
+
+Six bodies can be such that none of them can move alone \cite{Se26}. We show that this is impossible if the bodies are permuted by three perpendicular half-turns, unless the orbits have sizes $4$ and $2$. Let $R_1,R_2,R_3$ be the half-turns about the three coordinate axes. With the identity they form a group $V$ of order $4$.
+
+\begin{theorem}\label{thm:six}
+Let the group $V$ permute the six bodies of a configuration, with orbits not of sizes $4$ and $2$. Then some body can move alone, with interiors disjoint, by a translation or by a rotation about its own axis, the axis of a half-turn in $V$ that maps it to itself. So the configuration is not a lock.
+\end{theorem}
+
+No assumption on the kind of contact is made. For the proof we need a condition that turns a first-order motion into a finite one.
+
+\begin{lemma}\label{lem:strict}
+Let $W$ be a body of a configuration and let $g_t$ be a smooth family of rigid motions with $g_0=\id$ and velocity field $V_0$ at $t=0$. For each body $X$ that touches $W$ let $n$ be the normal, pointing into $W$, of a plane that separates $W$ from $X$, and suppose $n\cdot V_0(q)>0$ for all $q\in W\cap X$. Then $g_t(W)$ is disjoint from the other bodies for small $t>0$.
+\end{lemma}
+
+\begin{proof}
+The bodies that $W$ does not touch have positive distance from it. If the statement is false, there are a body $X$ that touches $W$, numbers $t_m\to0$ with $t_m>0$, and points $x_m\in W$ with $g_{t_m}(x_m)\in X$. We may assume $x_m\to q$. Then $q\in W\cap X$. As $x_m$ and $g_{t_m}(x_m)$ are on the sides of $W$ and of $X$, we have $n\cdot(g_{t_m}(x_m)-x_m)\le0$. Dividing by $t_m$ and letting $m\to\infty$ gives $n\cdot V_0(q)\le0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:six}]
+\emph{Step 1: reduction to three axes.} A body that is invariant under all of $V$ has its centroid at $0$, and the centroid is an interior point. So there is at most one orbit of size $1$. The orbit sizes are among $1,2,4$ and add up to $6$, and sizes $4,2$ are excluded, so there are three orbits of size $2$. The two bodies of such an orbit are invariant under the same half-turn, whose axis is their own axis, and the other two half-turns exchange them.
+
+Let $W$ be a body with axis $i$. With $x$ it contains the midpoint of $x$ and $R_ix$, which is the projection of $x$ to the axis. So $W$ contains its projection to the axis, a segment. The centroid of $W$ lies on the axis and is interior to $W$, so all interior points of this segment are interior points of $W$. Hence the projections of two bodies with the same axis to this axis have disjoint interiors.
+
+Suppose that two orbits have the same axis. Of the four projections to it take the highest one. Its body has positive distance from the third and the fourth. So it touches at most three bodies, and it can be translated by Proposition~\ref{prop:three}.
+
+So we may assume that the axes are different. We denote the bodies by $Z,Z'$ with axis $3$, $X,X'$ with axis $1$, and $Y,Y'$ with axis $2$. The projection of $Z'=R_1Z$ to the third axis is the negative of that of $Z$, so $0$ is not an interior point of it. The same holds for $X$ and $Y$. The two bodies of an orbit have opposite projections, so we can name them such that $x_3\ge0$ on $Z$, $x_1\ge0$ on $X$ and $x_2\ge0$ on $Y$, with the opposite signs on $Z',X',Y'$.
+
+\emph{Step 2: signs.} Choose planes with
+\begin{equation}\label{eq:planes}
+\begin{aligned}
+N\cdot x&\ge h\text{ on }Z,&\qquad P\cdot x&\ge k\text{ on }X,&\qquad Q\cdot x&\ge l\text{ on }Y,\\
+N\cdot x&\le h\text{ on }X,&P\cdot x&\le k\text{ on }Y,&Q\cdot x&\le l\text{ on }Z,
+\end{aligned}
+\end{equation}
+and use their images under $V$ for the other pairs of bodies with different axes. Choose $a,b,c>0$ such that $(a,0,0)\in X$, $(0,b,0)\in Y$ and $(0,0,c)\in Z$. Then
+\begin{equation}\label{eq:ineq}
+N_1a\le h\le N_3c,\qquad P_2b\le k\le P_1a,\qquad Q_3c\le l\le Q_2b .
+\end{equation}
+All this is invariant under the cyclic change $(Z,X,Y)\to(X,Y,Z)$, $(N,P,Q)\to(P,Q,N)$, $(h,k,l)\to(k,l,h)$, with the coordinates $(3,1,2)\to(1,2,3)$.
+
+If $N_3\ge0\ge Q_3$, then $Z+(0,0,t)$ stays for $t\ge0$ on its side of the planes to $X,X',Y,Y'$ and of the plane $x_3=0$, so $Z$ can move. So we may assume that this does not hold, and by the cyclic symmetry that neither $P_1\ge0\ge N_1$ nor $Q_2\ge0\ge P_2$ holds. If $h\ge0$, then these assumptions and \eqref{eq:ineq} give one after the other $N_3\ge0$, $Q_3>0$, $l>0$, $Q_2>0$, $P_2>0$, $k>0$, $P_1>0$, $N_1>0$, $h>0$, $N_3>0$. If $h<0$, they give $N_1<0$, $P_1<0$, $k<0$, $P_2<0$, $Q_2<0$, $l<0$, $Q_3<0$, $N_3<0$. So $h,k,l,N_1,N_3,P_1,P_2,Q_2,Q_3$ are not $0$ and have the same sign $\epsilon$. If $Z$ contained $0$, then $h\le0\le l$ by \eqref{eq:planes}. So $0\notin Z$, hence $x_3>0$ on $Z$, and $Z$ does not touch $Z'$. In the same way $x_1>0$ on $X$ and $x_2>0$ on $Y$.
+
+\emph{Step 3: rotations.} Let $p\in Z\cap X$. Then $p_1,p_3>0$ and $N\cdot p=h$. As $(p_1,0,0)\in X$ and $(0,0,p_3)\in Z$, we have $N_1p_1\le h\le N_3p_3$. So $N_2p_2=h-N_1p_1-N_3p_3$ is at most $-N_1p_1<0$ if $\epsilon=1$, and at least $-N_3p_3>0$ if $\epsilon=-1$. Hence $N_2\ne0$, and $p_2$ has the sign of $-\epsilon N_2$. It follows that
+\[
+(p\times N)_3=p_1N_2-p_2N_1\quad\text{and}\quad(p\times N)_1=p_2N_3-p_3N_2
+\]
+have the signs of $N_2$ and of $-N_2$. By the cyclic symmetry, if $r\in Y\cap Z$, then $Q_1\ne0$ and $(r\times Q)_3$ has the sign of $-Q_1$.
+
+Two of the three numbers $N_2,P_3,Q_1$ have a product $\ge0$. By the cyclic symmetry we may assume $N_2Q_1\ge0$. Choose $s=\pm1$ with $sN_2\ge0$ and $sQ_1\ge0$, and rotate $Z$ about the third axis with velocity $s\,e_3\times x$, where $e_3=(0,0,1)$. The normals into $Z$ of the planes to $X$ and $Y$ are $N$ and $-Q$, and for $p\in Z\cap X$ and $r\in Y\cap Z$
+\[
+N\cdot(s\,e_3\times p)=s\,(p\times N)_3>0,\qquad-Q\cdot(s\,e_3\times r)=-s\,(r\times Q)_3>0 .
+\]
+By the symmetry $R_3$ the same holds at the common points with $X'$ and $Y'$. By Lemma~\ref{lem:strict}, $Z$ can move.
+
+So some body can move alone. By Proposition~\ref{prop:isolate} its split against the other five has no certificate.
+\end{proof}
+
+\begin{corollary}\label{cor:tet}
+If a configuration of six bodies is invariant under the rotation group of a regular tetrahedron, then some body can move alone. In particular it is not a lock.
+\end{corollary}
+
+\begin{proof}
+The rotation group $G$ contains the group $V$ of its three half-turns as a normal subgroup, so $G$ permutes the orbits of $V$. If these had sizes $4$ and $2$, then the orbit of size $2$ would be invariant under $G$, and the stabilizer of one of its bodies would be a subgroup of index $2$ in $G$. The group $G$, which is isomorphic to the alternating group on four letters, has no such subgroup. So Theorem~\ref{thm:six} applies.
+\end{proof}
+
+\section{Touching is essential}\label{sec:touch}
+
+The bodies of a lock touch, and the question of Abrahamsen and Halperin allows this. If the bodies are pairwise disjoint, then two hands that may regroup always succeed. The following observation is a version of de Bruijn's expansion motion in which one body moves at a time.
+
+\begin{proposition}\label{prop:disjoint}
+Let $K_1,\dots,K_n$ be pairwise disjoint compact convex sets in $\R^3$. For every $L$ there are finitely many moves, each of which translates one of the sets along a segment, such that the sets are pairwise disjoint all the time and all pairwise distances are more than $L$ at the end.
+\end{proposition}
+
+\begin{proof}
+Choose $c_i\in K_i$ and let $\delta>0$ be the least distance between two of the sets. For $s\ge1$ let $K_i(s)=K_i+(s-1)c_i$. By convexity $K_i(s)\subset sK_i$, so $K_i(s)$ and $K_j(s)$ have distance at least $s\delta$. Go from $s$ to $s'>s$ with $(s'-s)\max|c_i|<\delta/3$ by translating the sets one after the other. During these moves every set is within $\delta/3$ of its position for $s$, so all distances stay above $s\delta-\frac23\delta>0$. After finitely many such rounds $s\delta>L$.
+\end{proof}
+
+For a fixed split this fails. If the bodies of a lock are shrunk slightly, then two hands can take them apart only if they regroup.
+
+\begin{proposition}\label{prop:shrink}
+Let $B_1,\dots,B_n$ be a lock with interior points $c_i\in B_i$, and for $0<\delta<1$ let $B_i^\delta=c_i+(1-\delta)(B_i-c_i)$. For each split let $\varepsilon(S)$ be a number $\varepsilon$ as in Proposition~\ref{prop:isolate}. There is $\delta_0>0$ such that for all $\delta\le\delta_0$ and all splits $(S,T)$ the following holds: every continuous motion of the group $S$ of the bodies $B_i^\delta$ against $T$ that starts at the identity and keeps the interiors disjoint stays within distance $\varepsilon(S)/2$ of the identity.
+\end{proposition}
+
+\begin{proof}
+The set $\Gamma$ of rigid motions $g$ with $|g-\id|=\varepsilon(S)/2$ is compact. By Proposition~\ref{prop:isolate}, for $g\in\Gamma$ there are $a\in S$, $b\in T$ and a point $x\in\inte g(B_a)\cap\inte B_b$. The interior of a body is the union of the interiors of the shrunk bodies, which increase as $\delta\to0$. So there are $\delta(g)>0$ and a neighbourhood of $g$ such that $x$ lies in $\inte g'(B_a^\delta)\cap\inte B_b^\delta$ for all $g'$ in this neighbourhood and all $\delta\le\delta(g)$. Finitely many neighbourhoods cover $\Gamma$. Let $\delta_0$ be the least of the corresponding numbers over these neighbourhoods and all splits. For $\delta\le\delta_0$ every placement of $S$ in $\Gamma$ overlaps $T$. The distance from the identity is continuous along a motion and starts at $0$, so it stays below $\varepsilon(S)/2$.
+\end{proof}
+
+The bodies $B_i^\delta$ lie in the interiors of the $B_i$, so they are pairwise disjoint and Proposition~\ref{prop:disjoint} applies. So a slightly shrunk lock can rattle in the hands, but no split comes apart unless the hands put the pieces down.
+
+\section{Computations}\label{sec:comp}
+
+\subsection*{Verification}
+
+\emph{The locks.} A program reads the planes and the certificates of a configuration and checks Definition~\ref{def:lock} for every split in integer arithmetic, as described in the proof of Theorem~\ref{thm:A}. It also computes all vertices with rational numbers and checks that the bodies are bounded and have interior points. It accepts the locks of Theorem~\ref{thm:A} and Propositions~\ref{prop:nine} and~\ref{prop:thirteen} and, with the additional half-space of $K_1$, the nine bodies of Proposition~\ref{prop:slices}(i). Files in which a plane, a mark or a weight used by a certificate is changed, or in which a certificate is missing or belongs to another split, are rejected.
+
+A second method does not use the certificates. It computes from the planes alone, with rational numbers, all contact polygons of a configuration. For a split let $(N_k,q_k\times N_k)\in\R^6$ run over the vertices $q_k$ of the contact polygons that cross the split. If these vectors span $\R^6$ and have a linear relation with all coefficients positive, then the split has a certificate, because the relation survives a small shift of the marks into the interiors of the polygons. For the eight bodies a simplex algorithm in exact arithmetic returns for each split either such a relation or a first-order motion. For the nine and the thirteen bodies a relation is found in floating-point arithmetic and then made exact and checked. All $127$ splits of the eight bodies, all $255$ of the nine and all $4095$ of the thirteen have such a relation. If one body is removed from the lock of eight or of nine, some splits have a first-order motion.
+
+\emph{The slices.} A program checks the hypotheses of Theorem~\ref{thm:slices} for the data in Proposition~\ref{prop:slices} with rational numbers, at the four corners of the square. As a test of the theorem itself, the locks with $m=1,2,3$ slabs, of $10$, $11$ and $12$ bodies, were built explicitly, and all their $511$, $1023$ and $2047$ splits were confirmed by both methods.
+
+\emph{The data of the examples.} Vertices, contact polygons, diameters and symmetries were computed exactly from the planes. The coordinates in Figures~\ref{fig:eight} and~\ref{fig:nine} are rounded values of exact projections. Which body hides which is read off from the planes: of two bodies, the one on the viewer's side of the separating plane is in front wherever both project to the same point.
+
+\emph{The proofs by hand.} Programs confirmed the signs used in the proof of Theorem~\ref{thm:five} for all $2^{10}$ choices of the ten signs in Lemma~\ref{lem:signs}, and the signs in Steps~2 and~3 of the proof of Theorem~\ref{thm:six}. The proofs do not depend on them.
+
+\emph{Seven bodies.} We did not find a lock of seven bodies. We made two series of numerical searches in floating-point arithmetic, with $207$ and with about $27000$ starting configurations, which minimize a measure of the failure of the certificates. The best configuration has certificates, in this arithmetic, for $50$ of the $63$ splits. These searches prove nothing about seven bodies.
+
+\subsection*{Formalization}
+
+{\sloppy The following statements are proved in Lean~4 with the library Mathlib, from the definitions of a body, a configuration, a certificate and a lock in Section~1: Theorem~\ref{thm:A} (\texttt{lock8}), Theorem~\ref{thm:B} (\texttt{lock\_every\_n}), Theorem~\ref{thm:C}(a) (\texttt{no\_five\_balanced} and \texttt{no\_five\_lock}), Theorem~\ref{thm:five} (\texttt{no\_five\_setting}), Theorem~\ref{thm:slices} (\texttt{slices}), Proposition~\ref{prop:slices}(i) (\texttt{lock9\_cut}), the first sentence of Proposition~\ref{prop:nine} (\texttt{lock9}), and Proposition~\ref{prop:isolate} (\texttt{certificate\_isolates\_first\_order}, \texttt{certificate\_isolates} and \texttt{no\_continuous\_motion}). The proofs have no unproved hypothesis and use only the three standard axioms of Lean. For the explicit polytopes the kernel of Lean checks the certificates in integer arithmetic, and it is proved that the polytopes are compact, have interior points and have disjoint interiors. In the proof of Theorem~\ref{thm:five} the arguments of Steps~1 and~2 are replaced by a check of the $2^{10}$ sign choices. Theorem~\ref{thm:C}(b), which rests on Lemma~8 of \cite{SS94}, is not formalized, and neither are Corollary~\ref{cor:range}, the explicit depth in Proposition~\ref{prop:slices}(ii), Proposition~\ref{prop:data}, the other statements of Proposition~\ref{prop:nine}, Propositions~\ref{prop:four}, \ref{prop:three} and~\ref{prop:thirteen}, Example~\ref{ex:prism}, and the results of Sections~\ref{sec:six} and~\ref{sec:touch}.\par}
+
+\section{Open questions}
+
+By Corollary~\ref{cor:range} two cases are left.
+
+\begin{question}
+Are there six or seven convex bodies that two hands cannot take apart? In particular, is there a lock of six or of seven bodies?
+\end{question}
+
+The proof of Theorem~\ref{thm:C} uses forces only. This cannot suffice for six bodies, since the six tetrahedra of Snoeyink and Stolfi \cite[Section~3]{SS94} resist all translations of all groups. Moments have to be used.
+
+\begin{question}
+Does Theorem~\ref{thm:six} also hold for orbits of sizes $4$ and $2$?
+\end{question}
+
+\begin{question}
+Can every lock of $n$ bodies be turned into a lock of $n+1$ bodies by cutting one of its bodies?
+\end{question}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material, available at \url{https://github.com/pidzso/gf96}, contains the planes and certificates of the locks of Theorem~\ref{thm:A} and Propositions~\ref{prop:nine}, \ref{prop:slices}(i) and~\ref{prop:thirteen}, the data of the slices in Proposition~\ref{prop:slices}, the program that checks the certificates and the one that checks the hypotheses of Theorem~\ref{thm:slices}, the programs that decide the splits from the planes alone, the programs that compute the data of Propositions~\ref{prop:data} and~\ref{prop:nine}, a program that builds and checks the locks with $m=1,2,3$ slabs, programs that compare the printed tables and the drawings with the data, programs that check signs used in the proofs by hand, and controls, in which the checking programs must reject altered data. It also contains the Lean~4 formalization described in Section~\ref{sec:comp}. A program that reports a lock has checked, for every split, a certificate or an exact relation with positive coefficients that yields one (Section~\ref{sec:comp}).
+
+{\small\begin{thebibliography}{99}
+
+\bibitem{AH26} M.~Abrahamsen, D.~Halperin, Ten problems in geobotics, \emph{Comput. Geom. Topol.} \textbf{5} (2026), no.~1, 10:1--10:34, \url{https://doi.org/10.57717/cgt.v5i1.85}; arXiv:2408.12657.
+
+\bibitem{dB54} N.~G. de Bruijn, Problems 17 and 18, \emph{Nieuw Arch. Wiskd.} \textbf{2} (1954), 67.
+
+\bibitem{CSU99} J.~Czyzowicz, I.~Stojmenovic, J.~Urrutia, Immobilizing a shape, \emph{Internat. J. Comput. Geom. Appl.} \textbf{9} (1999), no.~2, 181--206, \url{https://doi.org/10.1142/S0218195999000133}.
+
+\bibitem{FTH} L.~Fejes T\'oth, A.~Heppes, \"Uber stabile K\"orpersysteme, \emph{Compositio Math.} \textbf{15} (1962--1964), 119--126, \url{http://www.numdam.org/item?id=CM_1962-1964__15__119_0}.
+
+\bibitem{Go24} T.~Goertzen, Mathematical foundations of interlocking assemblies, preprint, 2024, arXiv:2405.17644.
+
+\bibitem{GHHLW98} L.~J. Guibas, D.~Halperin, H.~Hirukawa, J.-C. Latombe, R.~H. Wilson, Polyhedral assembly partitioning using maximally covered cells in arrangements of convex polytopes, \emph{Internat. J. Comput. Geom. Appl.} \textbf{8} (1998), no.~2, 179--199, \url{https://doi.org/10.1142/S0218195998000102}.
+
+\bibitem{Na88} B.~K. Natarajan, On planning assemblies, in: \emph{Proceedings of the Fourth Annual Symposium on Computational Geometry}, ACM, 1988, 299--308, \url{https://doi.org/10.1145/73393.73424}.
+
+\bibitem{RB98} E.~Rimon, J.~W. Burdick, Mobility of bodies in contact. I. A 2nd-order mobility index for multiple-finger grasps, \emph{IEEE Trans. Robot. Automat.} \textbf{14} (1998), no.~5, 696--708, \url{https://doi.org/10.1109/70.720346}.
+
+\bibitem{Se26} J.~W.~G. Seamons, Six tetrahedra attain the minimum for relative stability in space, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25314088}.
+
+\bibitem{SS94} J.~Snoeyink, J.~Stolfi, Objects that cannot be taken apart with two hands, \emph{Discrete Comput. Geom.} \textbf{12} (1994), no.~3, 367--384, \url{https://doi.org/10.1007/BF02574386}.
+
+\bibitem{WL92} R.~H. Wilson, J.-C. Latombe, On the qualitative structure of a mechanical assembly, in: \emph{Proceedings of the Tenth National Conference on Artificial Intelligence (AAAI-92)}, 1992, 697--702.
+
+\bibitem{WM92} R.~H. Wilson, T.~Matsui, Partitioning an assembly for infinitesimal motions in translation and rotation, in: \emph{Proceedings of the 1992 IEEE/RSJ International Conference on Intelligent Robots and Systems}, 1992, 1311--1318, \url{https://doi.org/10.1109/iros.1992.594555}.
+
+\end{thebibliography}}
+
+\end{document}
