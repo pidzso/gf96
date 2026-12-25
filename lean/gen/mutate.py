@@ -1,11 +1,15 @@
 """Mutation tests: change one number (or one line of a finite check), compile, and expect errors.
 
 Usage, from the root of the Lake project: python -I R/gf96/gen/mutate.py <scratch folder> [name ...]
-The changed copies are written to the scratch folder; the files of the project are not touched."""
+The changed copies are written to the scratch folder; the files of the project are not touched.
+With the word `write` as the first name the changed copies `mut-<name>.lean` are only written, not compiled and
+not removed; compile each with `lake env lean` and expect errors."""
 import os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TMP = sys.argv[1]; ONLY = sys.argv[2:]
+WRITE = ONLY[:1] == ["write"]
+if WRITE: ONLY = ONLY[1:]
 
 
 def first(pattern, repl):
@@ -29,6 +33,16 @@ TESTS = [
      first(r"(def sliceRow0 : Row :=\n  ⟨\d+, \d+, \d+, \d+, )(-?\d+)", lambda m: m[1] + str(int(m[2]) + 1))),
     ("five-pattern", "NoFiveLock", "the second sign pattern left out of the finite check",
      first(r"patOne m s\.1 s\.2\.1 s\.2\.2\.1 s\.2\.2\.2\.1 s\.2\.2\.2\.2 \|\|\s*patThree", "false && patThree")),
+    ("every-depth", "LockEveryN", "one coordinate of the first mark lowered by 65/256: + 1",
+     first(r"(def sliceRowD0 : Row :=\n  ⟨\d+, \d+, \d+, \d+, )(-?\d+)", lambda m: m[1] + str(int(m[2]) + 1))),
+    ("every-corner", "LockEveryN", "one coordinate of the last corner: + 1",
+     first(r"(def sliceCorner11 : ℤ × ℤ × ℤ × ℤ :=\n  \(\d+, )(-?\d+)", lambda m: m[1] + str(int(m[2]) + 1))),
+    ("touching-apart", "Touching", "the first multiplier of the pair 04: + 1",
+     first(r"(def apart8 : [^\n]*\n  \[\(0, 4, \[\()(\d+)", lambda m: m[1] + str(int(m[2]) + 1))),
+    ("touching-pair", "Touching", "the pair 01 left out of the pairs that touch",
+     first(r"(def touch8 : List Row :=\n  \[)⟨0, 1, [^⟩]*⟩,\s*", lambda m: m[1])),
+    ("touching-move", "Touching", "the direction for the removal of body 0 reversed",
+     first(r"\(\[1\], -1, 2, -2\)", "([1], 1, -2, 2)")),
 ]
 
 for name, file, what, change in TESTS:
@@ -36,6 +50,8 @@ for name, file, what, change in TESTS:
     t = change(open(os.path.join(HERE, file + ".lean"), encoding="utf8").read())
     path = os.path.join(TMP, "mut-" + name + ".lean")
     open(path, "w", encoding="utf8", newline="\n").write(t)
+    if WRITE:
+        print(f"{name}: {file}, {what}: written to {path}"); continue
     t0 = time.time()
     r = subprocess.run(["lake", "env", "lean", "-j2", path], capture_output=True, text=True, encoding="utf8",
                        creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))

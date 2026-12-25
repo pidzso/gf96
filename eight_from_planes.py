@@ -50,7 +50,7 @@ else:
     for name, S, rows in (('weight doubled', S0, [(r[0], r[1], 2*r[2], r[3])]+c0[1:]), ('weight negative', S0, [(r[0], r[1], -r[2], r[3])]+c0[1:]),
                           ('contact left out', S0, c0[1:]), ('used for the split {1}', SJ[1], c0), ('mark moved in its plane by 1/1000000', S0, move(F(1, 10**6))),
                           ('mark moved far in its plane', S0, move(1)), ('mark moved off its plane', S0, [(r[0], r[1], r[2], (r[3][0]+1,)+r[3][1:])]+c0[1:])):
-        print('  ', name, '-> REJECTED:', one(S, rows))
+        res = one(S, rows); print('  ', name, '->', res if res == 'ACCEPTED' else 'REJECTED: '+res)
     lost = 0
     for p in sorted(P):
         Q = dict(P); Q[p] = P[p][:3]+(P[p][3]+1,)

@@ -63,7 +63,7 @@ assert min(cnt.values()) > 500 and bad_control > 0
 
 # the same rule by signs alone: both terms of (p x N)_3 = p1 N2 - p2 N1 and of (p x N)_1 = p2 N3 - p3 N2
 for eps, n2 in itertools.product((1, -1), repeat=2):
-    p2 = -eps*n2                                  # p1, p3 > 0 and sign N1 = sign N3 = eps
-    assert n2 == -p2*eps and p2*eps == -n2
+    p1 = p3 = 1; n1 = n3 = eps; p2 = -eps*n2      # signs: p1, p3 > 0, N1 and N3 have the sign eps, p2 that of -eps N2
+    assert sg(p1*n2) == sg(-p2*n1) == n2 and sg(p2*n3) == sg(-p3*n2) == -n2
 print('Step 3: the two terms of (p x N)_3 have the sign of N2, those of (p x N)_1 the sign of -N2, for all four sign choices')
 print('ALL SIGNS CONFIRMED')

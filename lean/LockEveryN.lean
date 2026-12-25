@@ -716,97 +716,58 @@ theorem HasCertificate.map {ι κ : Type*} {B : ι → Set V} {C : κ → Set V}
     · rintro ⟨d, hd, rfl⟩
       exact ⟨_, List.mem_map_of_mem hd, rfl⟩
 
-/-- **Slices.** `C = B` is a lock whose body `k` is the part `F·x ≥ h` of a body `K`, and the interior of
-`K` is disjoint from those of the other bodies. Three bodies `B (i j)` have planes that separate them
-from `K`, with independent normals `n j` pointing into `K`, weights `w j > 0` with `∑ w j n j = F`, points
-`Q j` at the level `h` that are centres of discs of these planes in `K` and in `B (i j)`; and there is a
-point `p` in the interior of `K` at the level `h` with `∑ w j Q j × n j = p × F`. Then all bodies of the
-lock together with `m` slabs of thickness `e` below the level `h` form a lock, for every `m` and `e > 0`
-with `m e ≤ e0`. -/
-theorem slices {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : Set V} (hK : IsBody K)
+/-- A disc about a point between the centres of two discs of parallel planes in a convex set. -/
+theorem disc_segment {C : Set V} (hC : Convex ℝ C) {N P0 P1 : V} {r0 r1 : ℝ} (hr0 : 0 < r0) (hr1 : 0 < r1)
+    (h0 : disc N P0 r0 ⊆ C) (h1 : disc N P1 r1 ⊆ C) {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
+    disc N ((1 - a) • P0 + a • P1) (min r0 r1) ⊆ C := by
+  intro x hx
+  have hx1 : N ⬝ᵥ x = N ⬝ᵥ ((1 - a) • P0 + a • P1) := hx.1
+  have hx2 : (x - ((1 - a) • P0 + a • P1)) ⬝ᵥ (x - ((1 - a) • P0 + a • P1)) < min r0 r1 ^ 2 := hx.2
+  have key : ∀ (Pi : V) (ri : ℝ), min r0 r1 ≤ ri → disc N Pi ri ⊆ C →
+      Pi + (x - ((1 - a) • P0 + a • P1)) ∈ C := by
+    intro Pi ri hri hd
+    refine hd ⟨?_, ?_⟩
+    · rw [dotProduct_add, dotProduct_sub, hx1]; ring
+    · rw [add_sub_cancel_left]
+      exact hx2.trans_le (pow_le_pow_left₀ (le_min hr0.le hr1.le) hri 2)
+  have h2 := hC (key P0 r0 (min_le_left _ _) h0) (key P1 r1 (min_le_right _ _) h1) (sub_nonneg.2 ha1) ha0
+    (by ring)
+  convert h2 using 1
+  module
+
+/-- **Slices, with an explicit depth.** The hypotheses of `slices`, with the shifts `v j` along the
+planes (`n j · v j = 0`, `F · v j = 1`) and a depth `s0` given: for `0 ≤ s ≤ s0` the points
+`Q j - s v j` are centres of discs of the planes in `K` and in `B (i j)`, and for `0 ≤ s ≤ s0` and
+`h - s0 ≤ l ≤ h` there is a point `P` in the interior of `K` at the level `l` with
+`P × F = ∑ w j (Q j - s v j) × n j`. Then the bodies of the lock together with `m` slabs of thickness `e`
+below the level `h` form a lock whenever `e > 0` and `m e ≤ s0`. -/
+theorem slices_depth {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : Set V} (hK : IsBody K)
     {F : V} {h : ℝ} (hcut : B k = upper K F h)
     (hdisj : ∀ i, i ≠ k → Disjoint (interior K) (interior (B i)))
-    {i : Fin 3 → ι} {n Q : Fin 3 → V} {w : Fin 3 → ℝ}
+    {i : Fin 3 → ι} {n Q v : Fin 3 → V} {w : Fin 3 → ℝ}
     (hn : LinearIndependent ℝ n) (hw : ∀ j, 0 < w j) (hF : ∑ j, w j • n j = F)
     (hsepK : ∀ j, ∀ x ∈ K, n j ⬝ᵥ Q j ≤ n j ⬝ᵥ x)
     (hsepB : ∀ j, ∀ x ∈ B (i j), n j ⬝ᵥ x ≤ n j ⬝ᵥ Q j)
-    (hdisc : ∀ j, ∃ r > 0, disc (n j) (Q j) r ⊆ K ∩ B (i j)) (hQ : ∀ j, F ⬝ᵥ Q j = h)
-    {p : V} (hp : p ∈ interior K) (hpF : F ⬝ᵥ p = h) (hmom : ∑ j, w j • (Q j ⨯₃ n j) = p ⨯₃ F) :
-    ∃ e0 : ℝ, 0 < e0 ∧ ∀ e : ℝ, 0 < e → ∀ m : ℕ, m * e ≤ e0 →
-      IsLock (Sum.elim B fun j : Fin m => slab K F h e j) := by
+    (hQ : ∀ j, F ⬝ᵥ Q j = h) (hv1 : ∀ j, n j ⬝ᵥ v j = 0) (hv2 : ∀ j, F ⬝ᵥ v j = 1) {s0 : ℝ}
+    (hdisc : ∀ s, 0 ≤ s → s ≤ s0 → ∀ j, ∃ r > 0, disc (n j) (Q j - s • v j) r ⊆ K ∩ B (i j))
+    (hp : ∀ s l, 0 ≤ s → s ≤ s0 → h - s0 ≤ l → l ≤ h →
+      ∃ P ∈ interior K, F ⬝ᵥ P = l ∧ P ⨯₃ F = ∑ j, w j • ((Q j - s • v j) ⨯₃ n j))
+    {e : ℝ} (he : 0 < e) {m : ℕ} (hme : m * e ≤ s0) :
+    IsLock (Sum.elim B fun j : Fin m => slab K F h e j) := by
   have hn0 : ∀ j, n j ≠ 0 := fun j => hn.ne_zero j
   have hrel := Fintype.linearIndependent_iff.1 hn
   have hF0 : F ≠ 0 := by
     intro h0
     exact (hw 0).ne' (hrel w (hF.trans h0) 0)
-  have hpar : ∀ j, ∀ c : ℝ, F ≠ c • n j := by
-    intro j c hc
-    obtain ⟨l, hl⟩ : ∃ l : Fin 3, l ≠ j := exists_ne j
-    have h1 := hrel (fun t => w t - if t = j then c else 0) (by
-      simp only [sub_smul, Finset.sum_sub_distrib, hF, ite_smul, zero_smul, Finset.sum_ite_eq',
-        Finset.mem_univ, ite_true]
-      rw [hc, sub_self]) l
-    rw [ite_eq_right hl, sub_zero] at h1
-    exact (hw l).ne' h1
-  choose v hv1 hv2 hv3 using fun j => exists_shift (hn0 j) (hpar j)
   -- the marks of the slab whose side marks are lowered by `s`
   let q : ℝ → Fin 3 → V := fun s j => Q j - s • v j
   let M : ℝ → V := fun s => ∑ j, w j • (q s j ⨯₃ n j)
-  have hqc : ∀ j, Continuous fun s => q s j := fun j => by simp only [q]; fun_prop
-  have hMc : Continuous M := by
-    refine continuous_finsetSum Finset.univ fun j _ => ?_
-    exact ((continuous_cross_left (n j)).comp (hqc j)).const_smul (w j)
-  have hFM : ∀ s, F ⬝ᵥ M s = 0 := by
-    intro s
-    have h1 : M s = p ⨯₃ F - s • ∑ j, w j • (v j ⨯₃ n j) := by
-      simp only [M, q, ← hmom, Finset.smul_sum, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [map_sub, LinearMap.sub_apply, map_smul, LinearMap.smul_apply, smul_sub, smul_comm]
-    have h2 : F ⬝ᵥ (p ⨯₃ F) = 0 := by rw [dot3, cross3]; simp; ring
-    rw [h1, dotProduct_sub, h2, dotProduct_smul, dotProduct_sum]
-    simp [dotProduct_smul, hv3]
-  have hM0 : M 0 = p ⨯₃ F := by simp only [M, q, zero_smul, sub_zero]; exact hmom
   have hqn : ∀ s j, n j ⬝ᵥ q s j = n j ⬝ᵥ Q j := fun s j => by
     simp only [q]; rw [dotProduct_sub, dotProduct_smul, hv1, smul_zero, sub_zero]
   have hqF : ∀ s j, F ⬝ᵥ q s j = h - s := fun s j => by
     simp only [q]; rw [dotProduct_sub, dotProduct_smul, hv2, hQ, smul_eq_mul, mul_one]
-  choose r hr hd using hdisc
-  -- a common range in which all marks stay good
-  have hP : ∀ᶠ z : ℝ × ℝ in nhds (0, h), lift F (M z.1) z.2 ∈ interior K := by
-    have hc : Continuous fun z : ℝ × ℝ => lift F (M z.1) z.2 := by
-      unfold lift
-      have c1 : Continuous fun z : ℝ × ℝ => F ⨯₃ M z.1 :=
-        (continuous_cross_right F).comp (hMc.comp continuous_fst)
-      have c2 : Continuous fun z : ℝ × ℝ => z.2 • F := continuous_snd.smul continuous_const
-      exact (c1.add c2).const_smul ((F ⬝ᵥ F)⁻¹)
-    refine hc.continuousAt.eventually_mem (isOpen_interior.mem_nhds ?_)
-    change lift F (M 0) h ∈ interior K
-    rw [hM0, ← hpF, lift_self hF0]; exact hp
-  have hball : ∀ j, IsOpen {x : V | (x - Q j) ⬝ᵥ (x - Q j) < r j ^ 2} := fun j => by
-    refine isOpen_lt ?_ continuous_const
-    simp only [dot3, Pi.sub_apply]; fun_prop
-  have hS : ∀ᶠ s : ℝ in nhds 0, ∀ j, (q s j - Q j) ⬝ᵥ (q s j - Q j) < r j ^ 2 := by
-    rw [Filter.eventually_all]
-    intro j
-    refine (hqc j).continuousAt.eventually_mem ((hball j).mem_nhds ?_)
-    simp only [q, zero_smul, sub_zero, mem_ofPred_eq, sub_self, dotProduct_zero]
-    exact pow_pos (hr j) 2
-  obtain ⟨d1, hd1, hP'⟩ := Metric.eventually_nhds_iff.1 hP
-  obtain ⟨d2, hd2, hS'⟩ := Metric.eventually_nhds_iff.1 hS
-  refine ⟨min d1 d2, lt_min hd1 hd2, fun e he m hme => ?_⟩
-  have good1 : ∀ s l : ℝ, 0 ≤ s → s < min d1 d2 → l ≤ h → h - l < min d1 d2 →
-      lift F (M s) l ∈ interior K := by
-    intro s l h0 h1 h2 h3
-    refine hP' (y := (s, l)) ?_
-    rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero, abs_of_nonneg h0, abs_of_nonpos (by linarith)]
-    exact max_lt (h1.trans_le (min_le_left _ _)) (by linarith [min_le_left d1 d2])
-  have good2 : ∀ s : ℝ, 0 ≤ s → s < min d1 d2 → ∀ j, (q s j - Q j) ⬝ᵥ (q s j - Q j) < r j ^ 2 := by
-    intro s h0 h1
-    refine hS' (y := s) ?_
-    rw [Real.dist_eq, sub_zero, abs_of_nonneg h0]
-    exact h1.trans_le (min_le_right _ _)
-  have hlev : ∀ j : Fin m, ((j : ℕ) + 1 : ℝ) * e ≤ m * e := fun j =>
-    mul_le_mul_of_nonneg_right (by exact_mod_cast j.2) he.le
+  have hlev : ∀ j : Fin m, ((j : ℕ) + 1 : ℝ) * e ≤ s0 := fun j =>
+    (mul_le_mul_of_nonneg_right (by exact_mod_cast j.2) he.le).trans hme
   have hje : ∀ j : ℕ, (0 : ℝ) ≤ j * e := fun j => by positivity
   -- the slabs are bodies
   have hslab : ∀ j : Fin m, IsBody (slab K F h e j) := by
@@ -818,9 +779,8 @@ theorem slices {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : 
     refine ⟨?_, ?_, ?_⟩
     · rw [hset]; exact hK.convex.inter ((convex_half _ _).inter (convex_half _ _))
     · rw [hset]; exact hK.compact.inter_right ((isClosed_half _ _).inter (isClosed_half _ _))
-    · have h1 : lift F (M 0) (h - (((j : ℕ) : ℝ) + 1 / 2) * e) ∈ interior K :=
-        good1 _ _ le_rfl (lt_min hd1 hd2) (by linarith [hje j]) (by linarith [hlev j])
-      have h2 := lift_level hF0 (M 0) (h - (((j : ℕ) : ℝ) + 1 / 2) * e)
+    · obtain ⟨P0, h1, h2, -⟩ := hp 0 (h - (((j : ℕ) : ℝ) + 1 / 2) * e) le_rfl
+        (by linarith [hje j, hlev j]) (by linarith [hlev j]) (by linarith [hje j])
       refine ⟨_, interior_maximal (t := interior K ∩ ({x | (-F) ⬝ᵥ x < -(h - (((j : ℕ) : ℝ) + 1) * e)} ∩
         {x | F ⬝ᵥ x < h - ((j : ℕ) : ℝ) * e})) ?_
         (isOpen_interior.inter ((isOpen_lt_half _ _).inter (isOpen_lt_half _ _))) ⟨h1, ?_, ?_⟩⟩
@@ -829,9 +789,9 @@ theorem slices {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : 
         have b' : (-F) ⬝ᵥ x < -(h - (((j : ℕ) : ℝ) + 1) * e) := b
         have c' : F ⬝ᵥ x < h - ((j : ℕ) : ℝ) * e := c
         exact ⟨interior_subset a, b'.le, c'.le⟩
-      · change (-F) ⬝ᵥ lift F (M 0) (h - (((j : ℕ) : ℝ) + 1 / 2) * e) < -(h - (((j : ℕ) : ℝ) + 1) * e)
+      · change (-F) ⬝ᵥ P0 < -(h - (((j : ℕ) : ℝ) + 1) * e)
         rw [neg_dotProduct, h2]; linarith
-      · change F ⬝ᵥ lift F (M 0) (h - (((j : ℕ) : ℝ) + 1 / 2) * e) < h - ((j : ℕ) : ℝ) * e
+      · change F ⬝ᵥ P0 < h - ((j : ℕ) : ℝ) * e
         rw [h2]; linarith
   have hslabK : ∀ j : ℕ, slab K F h e j ⊆ K := fun j x hx => hx.1
   -- the whole is a configuration
@@ -900,13 +860,11 @@ theorem slices {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : 
             linarith
     set s : ℝ := (t + 1 / 2) * e with hs
     have hte : (0 : ℝ) ≤ t * e := hje t
-    have htl : ((t : ℝ) + 1) * e ≤ m * e := hlev ⟨t, htm⟩
+    have htl : ((t : ℝ) + 1) * e ≤ s0 := hlev ⟨t, htm⟩
     have hs0 : 0 ≤ s := by rw [hs]; linarith
-    have hs1 : s < min d1 d2 := by rw [hs]; linarith
-    set P := lift F (M s) (h - t * e) with hPdef
-    have hPK : P ∈ interior K := good1 s _ hs0 hs1 (by linarith) (by linarith)
-    have hPF : F ⬝ᵥ P = h - t * e := lift_level hF0 _ _
-    have hPM : P ⨯₃ F = M s := lift_cross hF0 (hFM s) _
+    have hs1 : s ≤ s0 := by rw [hs]; linarith
+    obtain ⟨P, hPK, hPF, hPM'⟩ := hp s (h - t * e) hs0 hs1 (by linarith) (by linarith)
+    have hPM : P ⨯₃ F = M s := hPM'
     let side : Fin 3 → Contact (ι ⊕ Fin m) := fun j =>
       ⟨Sum.inr ⟨t, htm⟩, Sum.inl (i j), -(n j), q s j, w j⟩
     let topc : Contact (ι ⊕ Fin m) := ⟨Sum.inr ⟨t, htm⟩, ab, F, P, 1⟩
@@ -919,23 +877,24 @@ theorem slices {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : 
       · change -(n j) ⬝ᵥ q s j ≤ -(n j) ⬝ᵥ x
         rw [neg_dotProduct, neg_dotProduct, hqn]
         linarith [hsepB j x hx]
-      · obtain ⟨r', hr', h1⟩ := exists_disc_subset (p := q s j)
-          ((hball j).inter ((isOpen_lt_half (-F) (-(h - (t + 1) * e))).inter (isOpen_lt_half F (h - t * e))))
-          ⟨good2 s hs0 hs1 j, by
+      · obtain ⟨r1, hr1, hd1⟩ := hdisc s hs0 hs1 j
+        obtain ⟨r', hr', h1⟩ := exists_disc_subset (p := q s j)
+          ((isOpen_lt_half (-F) (-(h - (t + 1) * e))).inter (isOpen_lt_half F (h - t * e)))
+          ⟨by
             change (-F) ⬝ᵥ q s j < -(h - (t + 1) * e)
             rw [neg_dotProduct, hqF, hs]; linarith, by
             change F ⬝ᵥ q s j < h - t * e
             rw [hqF, hs]; linarith⟩ (n j)
-        refine ⟨r', hr', ?_⟩
-        change disc (-(n j)) (q s j) r' ⊆ slab K F h e t ∩ B (i j)
+        refine ⟨min r1 r', lt_min hr1 hr', ?_⟩
+        change disc (-(n j)) (q s j) (min r1 r') ⊆ slab K F h e t ∩ B (i j)
         rw [disc_neg]
         intro x hx
-        obtain ⟨h2, h3, h4⟩ := h1 hx
-        have h5 : x ∈ disc (n j) (Q j) (r j) := ⟨by rw [hx.1, hqn], h2⟩
+        have h2 := hd1 (disc_mono (lt_min hr1 hr').le (min_le_left _ _) hx)
+        obtain ⟨h3, h4⟩ := h1 (disc_mono (lt_min hr1 hr').le (min_le_right _ _) hx)
         have h3' : (-F) ⬝ᵥ x < -(h - (t + 1) * e) := h3
         have h4' : F ⬝ᵥ x < h - t * e := h4
         rw [neg_dotProduct] at h3'
-        exact ⟨⟨(hd j h5).1, by linarith, h4'.le⟩, (hd j h5).2⟩
+        exact ⟨⟨h2.1, by linarith, h4'.le⟩, h2.2⟩
     have htopc : topc.Valid (Sum.elim B fun j : Fin m => slab K F h e j) S := by
       refine ⟨htS, hab, hF0, one_pos, fun x hx => ?_, fun x hx => ?_, ?_⟩
       · change F ⬝ᵥ x ≤ F ⬝ᵥ P
@@ -983,6 +942,162 @@ theorem slices {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : 
   · simpa using (htop Sᶜ hS2 fun a h3 => h3 (h2 a)).compl
   push Not at h1 h2
   exact HasCertificate.map (f := Sum.inl) (fun _ => rfl) (hlock.2 _ h1 h2)
+
+/-- **Slices, checked at the corners.** As `slices_depth`, with the conditions for `0 ≤ s ≤ s0` and
+`h - s0 ≤ l ≤ h` replaced by conditions at the ends: discs about `Q j` and about `Q j - s0 v j`, and four
+points `c a b` in the interior of `K`, at the level `h` for `b = 0` and `h - s0` for `b = 1`, with
+`c a b × F = ∑ w j (Q j - s v j) × n j` for `s = 0` (`a = 0`) and `s = s0` (`a = 1`). -/
+theorem slices_corners {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : Set V} (hK : IsBody K)
+    {F : V} {h : ℝ} (hcut : B k = upper K F h)
+    (hdisj : ∀ i, i ≠ k → Disjoint (interior K) (interior (B i)))
+    {i : Fin 3 → ι} {n Q v : Fin 3 → V} {w : Fin 3 → ℝ}
+    (hn : LinearIndependent ℝ n) (hw : ∀ j, 0 < w j) (hF : ∑ j, w j • n j = F)
+    (hsepK : ∀ j, ∀ x ∈ K, n j ⬝ᵥ Q j ≤ n j ⬝ᵥ x)
+    (hsepB : ∀ j, ∀ x ∈ B (i j), n j ⬝ᵥ x ≤ n j ⬝ᵥ Q j)
+    (hQ : ∀ j, F ⬝ᵥ Q j = h) (hv1 : ∀ j, n j ⬝ᵥ v j = 0) (hv2 : ∀ j, F ⬝ᵥ v j = 1) {s0 : ℝ}
+    (hs0 : 0 < s0)
+    (hdisc0 : ∀ j, ∃ r > 0, disc (n j) (Q j) r ⊆ K ∩ B (i j))
+    (hdisc1 : ∀ j, ∃ r > 0, disc (n j) (Q j - s0 • v j) r ⊆ K ∩ B (i j))
+    {c : Fin 2 → Fin 2 → V} (hc : ∀ a b, c a b ∈ interior K)
+    (hc0 : ∀ a, F ⬝ᵥ c a 0 = h) (hc1 : ∀ a, F ⬝ᵥ c a 1 = h - s0)
+    (hm0 : ∀ b, c 0 b ⨯₃ F = ∑ j, w j • (Q j ⨯₃ n j))
+    (hm1 : ∀ b, c 1 b ⨯₃ F = ∑ j, w j • ((Q j - s0 • v j) ⨯₃ n j))
+    {e : ℝ} (he : 0 < e) {m : ℕ} (hme : m * e ≤ s0) :
+    IsLock (Sum.elim B fun j : Fin m => slab K F h e j) := by
+  have hpt : ∀ (s : ℝ) (j : Fin 3),
+      Q j - s • v j = (1 - s / s0) • Q j + (s / s0) • (Q j - s0 • v j) := by
+    intro s j
+    have h1 : s / s0 * s0 = s := div_mul_cancel₀ s hs0.ne'
+    rw [smul_sub, smul_smul, h1, sub_smul, one_smul]
+    abel
+  refine slices_depth hlock hK hcut hdisj hn hw hF hsepK hsepB hQ hv1 hv2 (s0 := s0) ?_ ?_ he hme
+  · intro s h0 h1 j
+    obtain ⟨r0, hr0, hd0⟩ := hdisc0 j
+    obtain ⟨r1, hr1, hd1⟩ := hdisc1 j
+    refine ⟨min r0 r1, lt_min hr0 hr1, ?_⟩
+    rw [hpt s j]
+    exact disc_segment (hK.convex.inter (hlock.1.body (i j)).convex) hr0 hr1 hd0 hd1
+      (div_nonneg h0 hs0.le) ((div_le_one hs0).2 h1)
+  · intro s l h0 h1 h2 h3
+    have ha0 : 0 ≤ s / s0 := div_nonneg h0 hs0.le
+    have ha1 : s / s0 ≤ 1 := (div_le_one hs0).2 h1
+    have hb0 : 0 ≤ (h - l) / s0 := div_nonneg (by linarith) hs0.le
+    have hb1 : (h - l) / s0 ≤ 1 := (div_le_one hs0).2 (by linarith)
+    have hb : (h - l) / s0 * s0 = h - l := div_mul_cancel₀ _ hs0.ne'
+    have hint := hK.convex.interior
+    have hM : ∑ j, w j • ((Q j - s • v j) ⨯₃ n j) = (1 - s / s0) • ∑ j, w j • (Q j ⨯₃ n j) +
+        (s / s0) • ∑ j, w j • ((Q j - s0 • v j) ⨯₃ n j) := by
+      rw [Finset.smul_sum, Finset.smul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [hpt s j]
+      simp only [map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply]
+      module
+    refine ⟨(1 - (h - l) / s0) • ((1 - s / s0) • c 0 0 + (s / s0) • c 1 0) +
+      ((h - l) / s0) • ((1 - s / s0) • c 0 1 + (s / s0) • c 1 1), ?_, ?_, ?_⟩
+    · exact hint (hint (hc 0 0) (hc 1 0) (sub_nonneg.2 ha1) ha0 (by ring))
+        (hint (hc 0 1) (hc 1 1) (sub_nonneg.2 ha1) ha0 (by ring)) (sub_nonneg.2 hb1) hb0 (by ring)
+    · simp only [dotProduct_add, dotProduct_smul, smul_eq_mul, hc0, hc1]
+      linear_combination (-1 : ℝ) * hb
+    · simp only [map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, hm0, hm1]
+      rw [hM]
+      module
+
+/-- **Slices.** `C = B` is a lock whose body `k` is the part `F·x ≥ h` of a body `K`, and the interior of
+`K` is disjoint from those of the other bodies. Three bodies `B (i j)` have planes that separate them
+from `K`, with independent normals `n j` pointing into `K`, weights `w j > 0` with `∑ w j n j = F`, points
+`Q j` at the level `h` that are centres of discs of these planes in `K` and in `B (i j)`; and there is a
+point `p` in the interior of `K` at the level `h` with `∑ w j Q j × n j = p × F`. Then all bodies of the
+lock together with `m` slabs of thickness `e` below the level `h` form a lock, for every `m` and `e > 0`
+with `m e ≤ e0`. -/
+theorem slices {ι : Type*} {B : ι → Set V} (hlock : IsLock B) {k : ι} {K : Set V} (hK : IsBody K)
+    {F : V} {h : ℝ} (hcut : B k = upper K F h)
+    (hdisj : ∀ i, i ≠ k → Disjoint (interior K) (interior (B i)))
+    {i : Fin 3 → ι} {n Q : Fin 3 → V} {w : Fin 3 → ℝ}
+    (hn : LinearIndependent ℝ n) (hw : ∀ j, 0 < w j) (hF : ∑ j, w j • n j = F)
+    (hsepK : ∀ j, ∀ x ∈ K, n j ⬝ᵥ Q j ≤ n j ⬝ᵥ x)
+    (hsepB : ∀ j, ∀ x ∈ B (i j), n j ⬝ᵥ x ≤ n j ⬝ᵥ Q j)
+    (hdisc : ∀ j, ∃ r > 0, disc (n j) (Q j) r ⊆ K ∩ B (i j)) (hQ : ∀ j, F ⬝ᵥ Q j = h)
+    {p : V} (hp : p ∈ interior K) (hpF : F ⬝ᵥ p = h) (hmom : ∑ j, w j • (Q j ⨯₃ n j) = p ⨯₃ F) :
+    ∃ e0 : ℝ, 0 < e0 ∧ ∀ e : ℝ, 0 < e → ∀ m : ℕ, m * e ≤ e0 →
+      IsLock (Sum.elim B fun j : Fin m => slab K F h e j) := by
+  have hn0 : ∀ j, n j ≠ 0 := fun j => hn.ne_zero j
+  have hrel := Fintype.linearIndependent_iff.1 hn
+  have hF0 : F ≠ 0 := by
+    intro h0
+    exact (hw 0).ne' (hrel w (hF.trans h0) 0)
+  have hpar : ∀ j, ∀ c : ℝ, F ≠ c • n j := by
+    intro j c hc
+    obtain ⟨l, hl⟩ : ∃ l : Fin 3, l ≠ j := exists_ne j
+    have h1 := hrel (fun t => w t - if t = j then c else 0) (by
+      simp only [sub_smul, Finset.sum_sub_distrib, hF, ite_smul, zero_smul, Finset.sum_ite_eq',
+        Finset.mem_univ, ite_true]
+      rw [hc, sub_self]) l
+    rw [ite_eq_right hl, sub_zero] at h1
+    exact (hw l).ne' h1
+  choose v hv1 hv2 hv3 using fun j => exists_shift (hn0 j) (hpar j)
+  -- the marks of the slab whose side marks are lowered by `s`
+  let q : ℝ → Fin 3 → V := fun s j => Q j - s • v j
+  let M : ℝ → V := fun s => ∑ j, w j • (q s j ⨯₃ n j)
+  have hqc : ∀ j, Continuous fun s => q s j := fun j => by simp only [q]; fun_prop
+  have hMc : Continuous M := by
+    refine continuous_finsetSum Finset.univ fun j _ => ?_
+    exact ((continuous_cross_left (n j)).comp (hqc j)).const_smul (w j)
+  have hFM : ∀ s, F ⬝ᵥ M s = 0 := by
+    intro s
+    have h1 : M s = p ⨯₃ F - s • ∑ j, w j • (v j ⨯₃ n j) := by
+      simp only [M, q, ← hmom, Finset.smul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [map_sub, LinearMap.sub_apply, map_smul, LinearMap.smul_apply, smul_sub, smul_comm]
+    have h2 : F ⬝ᵥ (p ⨯₃ F) = 0 := by rw [dot3, cross3]; simp; ring
+    rw [h1, dotProduct_sub, h2, dotProduct_smul, dotProduct_sum]
+    simp [dotProduct_smul, hv3]
+  have hM0 : M 0 = p ⨯₃ F := by simp only [M, q, zero_smul, sub_zero]; exact hmom
+  have hqn : ∀ s j, n j ⬝ᵥ q s j = n j ⬝ᵥ Q j := fun s j => by
+    simp only [q]; rw [dotProduct_sub, dotProduct_smul, hv1, smul_zero, sub_zero]
+  choose r hr hd using hdisc
+  -- a common range in which all marks stay good
+  have hP : ∀ᶠ z : ℝ × ℝ in nhds (0, h), lift F (M z.1) z.2 ∈ interior K := by
+    have hc : Continuous fun z : ℝ × ℝ => lift F (M z.1) z.2 := by
+      unfold lift
+      have c1 : Continuous fun z : ℝ × ℝ => F ⨯₃ M z.1 :=
+        (continuous_cross_right F).comp (hMc.comp continuous_fst)
+      have c2 : Continuous fun z : ℝ × ℝ => z.2 • F := continuous_snd.smul continuous_const
+      exact (c1.add c2).const_smul ((F ⬝ᵥ F)⁻¹)
+    refine hc.continuousAt.eventually_mem (isOpen_interior.mem_nhds ?_)
+    change lift F (M 0) h ∈ interior K
+    rw [hM0, ← hpF, lift_self hF0]; exact hp
+  have hball : ∀ j, IsOpen {x : V | (x - Q j) ⬝ᵥ (x - Q j) < r j ^ 2} := fun j => by
+    refine isOpen_lt ?_ continuous_const
+    simp only [dot3, Pi.sub_apply]; fun_prop
+  have hS : ∀ᶠ s : ℝ in nhds 0, ∀ j, (q s j - Q j) ⬝ᵥ (q s j - Q j) < r j ^ 2 := by
+    rw [Filter.eventually_all]
+    intro j
+    refine (hqc j).continuousAt.eventually_mem ((hball j).mem_nhds ?_)
+    simp only [q, zero_smul, sub_zero, mem_ofPred_eq, sub_self, dotProduct_zero]
+    exact pow_pos (hr j) 2
+  obtain ⟨d1, hd1, hP'⟩ := Metric.eventually_nhds_iff.1 hP
+  obtain ⟨d2, hd2, hS'⟩ := Metric.eventually_nhds_iff.1 hS
+  refine ⟨min d1 d2 / 2, half_pos (lt_min hd1 hd2), fun e he m hme => ?_⟩
+  have good1 : ∀ s l : ℝ, 0 ≤ s → s < min d1 d2 → l ≤ h → h - l < min d1 d2 →
+      lift F (M s) l ∈ interior K := by
+    intro s l h0 h1 h2 h3
+    refine hP' (y := (s, l)) ?_
+    rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero, abs_of_nonneg h0, abs_of_nonpos (by linarith)]
+    exact max_lt (h1.trans_le (min_le_left _ _)) (by linarith [min_le_left d1 d2])
+  have good2 : ∀ s : ℝ, 0 ≤ s → s < min d1 d2 → ∀ j, (q s j - Q j) ⬝ᵥ (q s j - Q j) < r j ^ 2 := by
+    intro s h0 h1
+    refine hS' (y := s) ?_
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg h0]
+    exact h1.trans_le (min_le_right _ _)
+  have hhalf : min d1 d2 / 2 < min d1 d2 := half_lt_self (lt_min hd1 hd2)
+  refine slices_depth hlock hK hcut hdisj hn hw hF hsepK hsepB hQ hv1 hv2 (s0 := min d1 d2 / 2) ?_ ?_ he hme
+  · intro s h0 h1 j
+    obtain ⟨r', hr', h3⟩ := exists_disc_subset (hball j) (p := q s j) (good2 s h0 (by linarith) j) (n j)
+    refine ⟨r', hr', fun x hx => hd j ⟨?_, h3 hx⟩⟩
+    rw [hx.1]; exact hqn s j
+  · intro s l h0 h1 h2 h3
+    exact ⟨lift F (M s) l, good1 s l h0 (by linarith) h3 (by linarith), lift_level hF0 _ _,
+      lift_cross hF0 (hFM s) _⟩
 
 /-! ## The eight bodies -/
 
@@ -5913,6 +6028,34 @@ def sliceRows : List Row := [sliceRow0, sliceRow1, sliceRow2]
 def slicePoint : ℤ × ℤ × ℤ × ℤ :=
   (8517919466547810, 2359378320565445, -3159364225625113, 1589720298242997)
 
+/-- The mark with body 4 lowered by the depth 65/256. -/
+def sliceRowD0 : Row :=
+  ⟨1, 4, 3, 7397041478400, 2964303396870, -4086809173579, 2601530342976⟩
+
+/-- The mark with body 6 lowered by the depth 65/256. -/
+def sliceRowD1 : Row :=
+  ⟨1, 6, 5, 71872289280, 11290164555, -10237822319, -1146004689⟩
+
+/-- The mark with body 8 lowered by the depth 65/256. -/
+def sliceRowD2 : Row :=
+  ⟨1, 8, 7, 34368144459264, 11375220676111, -19795591983219, 12508663937526⟩
+
+def sliceRowsD : List Row := [sliceRowD0, sliceRowD1, sliceRowD2]
+
+/-- The corners: the points `c` at the levels 65 and 65 - 65/256 with `c × f` equal to the moment of the
+marks, not lowered (`sliceCorner0b`) and lowered by 65/256 (`sliceCorner1b`); `(w, x, y, z)` for `(x, y, z) / w`. -/
+def sliceCorner00 : ℤ × ℤ × ℤ × ℤ :=
+  (8517919466547810, 2359378320565445, -3159364225625113, 1589720298242997)
+
+def sliceCorner01 : ℤ × ℤ × ℤ × ℤ :=
+  (2180587383436239360, 603921162628514795, -808165054765865203, 407726312410437132)
+
+def sliceCorner10 : ℤ × ℤ × ℤ × ℤ :=
+  (5176374916279693958035367708160, 1434801238909645753126228315310, -1922305431783329077132611020398, 968141881634117832137204456637)
+
+def sliceCorner11 : ℤ × ℤ × ℤ × ℤ :=
+  (5176374916279693958035367708160, 1434612073343879328320269539935, -1920804718294915440338671402423, 969941056348518494736101253537)
+
 /-! ## A lock of every size from 8 on -/
 
 /-- Renaming the bodies of a lock gives a lock. -/
@@ -5946,9 +6089,14 @@ theorem slice_rows_check : sliceRows.all (fun r => r.check planes9 9 2) = true :
 
 theorem slice_point_check : innerCheck (planes9.getD 1 []) slicePoint = true := by decide +kernel
 
-/-- **For every number `m` the nine-body lock with body 1 cut, together with `m` slabs of the part cut
-off, forms a lock of `9 + m` bodies**, for every small enough thickness of the slabs. -/
-theorem lock_nine_add : ∃ e0 : ℝ, 0 < e0 ∧ ∀ e : ℝ, 0 < e → ∀ m : ℕ, m * e ≤ e0 →
+theorem slice_rows_depth_check : sliceRowsD.all (fun r => r.check planes9 9 2) = true := by decide +kernel
+
+theorem slice_corners_check : [sliceCorner00, sliceCorner01, sliceCorner10, sliceCorner11].all
+    (fun t => innerCheck (planes9.getD 1 []) t) = true := by decide +kernel
+
+/-- **The nine-body lock with body 1 cut, together with `m` slabs of thickness `e` of the part cut off,
+forms a lock of `9 + m` bodies whenever `e > 0` and `m e ≤ 65/256`.** -/
+theorem lock_nine_depth {e : ℝ} (he : 0 < e) {m : ℕ} (hme : m * e ≤ 65 / 256) :
     IsLock (Sum.elim (bodies planes9c 9) fun j : Fin m =>
       slab (bodies planes9 9 1) ![45, -357, -428] 65 e j) := by
   have hrow : ∀ r ∈ sliceRows, (r.toContact planes9 8).Valid (bodies planes9 9)
@@ -5963,14 +6111,37 @@ theorem lock_nine_add : ∃ e0 : ℝ, 0 < e0 ∧ ∀ e : ℝ, 0 < e → ∀ m : 
   have e0 : sliceRow0.plane planes9 = (⟨22, 12, 8, 5⟩ : HS) := rfl
   have e1 : sliceRow1.plane planes9 = (⟨-5, 21, 14, -4⟩ : HS) := rfl
   have e2 : sliceRow2.plane planes9 = (⟨-24, -4, 10, -2⟩ : HS) := rfl
-  refine slices (k := 1) lock9_cut isBody_uncut (F := ![45, -357, -428]) (h := 65) ?_ ?_
+  have hrowD : ∀ r ∈ sliceRowsD, (r.toContact planes9 8).Valid (bodies planes9 9)
+      {i | Nat.testBit 2 i = true} := fun r hr =>
+    (Row.valid_of_check (List.all_eq_true.1 slice_rows_depth_check r hr)).2
+  have hd0 := hrowD sliceRowD0 (by simp [sliceRowsD])
+  have hd1 := hrowD sliceRowD1 (by simp [sliceRowsD])
+  have hd2 := hrowD sliceRowD2 (by simp [sliceRowsD])
+  have hpt0 : ptOf sliceRow0.w sliceRow0.x sliceRow0.y sliceRow0.z - (65 / 256 : ℝ) • (![44734 / 42806953, -41607 / 42806953, -60608 / 42806953] : V) =
+      ptOf sliceRowD0.w sliceRowD0.x sliceRowD0.y sliceRowD0.z := by
+    ext i; fin_cases i <;> simp [ptOf, sliceRow0, sliceRowD0] <;> norm_num
+  have hpt1 : ptOf sliceRow1.w sliceRow1.x sliceRow1.y sliceRow1.z - (65 / 256 : ℝ) • (![-1939 / 945290, 2583 / 945290, -4567 / 945290] : V) =
+      ptOf sliceRowD1.w sliceRowD1.x sliceRowD1.y sliceRowD1.z := by
+    ext i; fin_cases i <;> simp [ptOf, sliceRow1, sliceRowD1] <;> norm_num
+  have hpt2 : ptOf sliceRow2.w sliceRow2.x sliceRow2.y sliceRow2.z - (65 / 256 : ℝ) • (![-15807 / 50224678, -65693 / 50224678, -32107 / 25112339] : V) =
+      ptOf sliceRowD2.w sliceRowD2.x sliceRowD2.y sliceRowD2.z := by
+    ext i; fin_cases i <;> simp [ptOf, sliceRow2, sliceRowD2] <;> norm_num
+  have hcor : ∀ t ∈ [sliceCorner00, sliceCorner01, sliceCorner10, sliceCorner11],
+      ptOf t.1 t.2.1 t.2.2.1 t.2.2.2 ∈ interior (bodies planes9 9 1) := fun t ht =>
+    interior_of_innerCheck (List.all_eq_true.1 slice_corners_check t ht)
+  refine slices_corners (k := 1) lock9_cut isBody_uncut (F := ![45, -357, -428]) (h := 65) ?_ ?_
     (i := ![4, 6, 8])
     (n := ![-(sliceRow0.plane planes9).vec, -(sliceRow1.plane planes9).vec, -(sliceRow2.plane planes9).vec])
     (Q := ![ptOf sliceRow0.w sliceRow0.x sliceRow0.y sliceRow0.z,
       ptOf sliceRow1.w sliceRow1.x sliceRow1.y sliceRow1.z,
       ptOf sliceRow2.w sliceRow2.x sliceRow2.y sliceRow2.z])
-    (w := ![50 / 3, 31 / 3, 15]) ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    (p := ptOf slicePoint.1 slicePoint.2.1 slicePoint.2.2.1 slicePoint.2.2.2) ?_ ?_ ?_
+    (v := ![![44734 / 42806953, -41607 / 42806953, -60608 / 42806953], ![-1939 / 945290, 2583 / 945290, -4567 / 945290], ![-15807 / 50224678, -65693 / 50224678, -32107 / 25112339]])
+    (w := ![50 / 3, 31 / 3, 15]) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (s0 := 65 / 256) (by norm_num) ?_ ?_
+    (c := ![![ptOf sliceCorner00.1 sliceCorner00.2.1 sliceCorner00.2.2.1 sliceCorner00.2.2.2,
+        ptOf sliceCorner01.1 sliceCorner01.2.1 sliceCorner01.2.2.1 sliceCorner01.2.2.2],
+      ![ptOf sliceCorner10.1 sliceCorner10.2.1 sliceCorner10.2.2.1 sliceCorner10.2.2.2,
+        ptOf sliceCorner11.1 sliceCorner11.2.1 sliceCorner11.2.2.1 sliceCorner11.2.2.2]])
+    ?_ ?_ ?_ ?_ ?_ he hme
   · -- body 1 of the lock is the upper part of the uncut body
     ext x
     change (∀ s ∈ planes9.getD 1 [] ++ [(⟨-45, 357, 428, -65⟩ : HS)], s.vec ⬝ᵥ x ≤ (s.h : ℝ)) ↔
@@ -6015,6 +6186,15 @@ theorem lock_nine_add : ∃ e0 : ℝ, 0 < e0 ∧ ∀ e : ℝ, 0 < e → ∀ m : 
       change -(sliceRow2.plane planes9).vec ⬝ᵥ x ≤ -(sliceRow2.plane planes9).vec ⬝ᵥ _
       rw [neg_dotProduct, neg_dotProduct]; exact neg_le_neg this
   · intro j
+    rw [dot3]
+    fin_cases j <;> simp [ptOf, sliceRow0, sliceRow1, sliceRow2] <;> norm_num
+  · intro j
+    rw [e0, e1, e2, dot3]
+    fin_cases j <;> simp [HS.vec] <;> norm_num
+  · intro j
+    rw [dot3]
+    fin_cases j <;> simp <;> norm_num
+  · intro j
     fin_cases j
     · obtain ⟨r, hr, h⟩ := hr0.disc_subset
       refine ⟨r, hr, ?_⟩
@@ -6029,16 +6209,67 @@ theorem lock_nine_add : ∃ e0 : ℝ, 0 < e0 ∧ ∀ e : ℝ, 0 < e → ∀ m : 
       change disc (-(sliceRow2.plane planes9).vec) _ r ⊆ _
       rw [disc_neg]; exact h
   · intro j
+    fin_cases j
+    · obtain ⟨r, hr, h⟩ := hd0.disc_subset
+      refine ⟨r, hr, ?_⟩
+      change disc (-(sliceRowD0.plane planes9).vec)
+        (ptOf sliceRow0.w sliceRow0.x sliceRow0.y sliceRow0.z - (65 / 256 : ℝ) • (![44734 / 42806953, -41607 / 42806953, -60608 / 42806953] : V)) r ⊆ _
+      rw [disc_neg, hpt0]; exact h
+    · obtain ⟨r, hr, h⟩ := hd1.disc_subset
+      refine ⟨r, hr, ?_⟩
+      change disc (-(sliceRowD1.plane planes9).vec)
+        (ptOf sliceRow1.w sliceRow1.x sliceRow1.y sliceRow1.z - (65 / 256 : ℝ) • (![-1939 / 945290, 2583 / 945290, -4567 / 945290] : V)) r ⊆ _
+      rw [disc_neg, hpt1]; exact h
+    · obtain ⟨r, hr, h⟩ := hd2.disc_subset
+      refine ⟨r, hr, ?_⟩
+      change disc (-(sliceRowD2.plane planes9).vec)
+        (ptOf sliceRow2.w sliceRow2.x sliceRow2.y sliceRow2.z - (65 / 256 : ℝ) • (![-15807 / 50224678, -65693 / 50224678, -32107 / 25112339] : V)) r ⊆ _
+      rw [disc_neg, hpt2]; exact h
+  · intro a b
+    fin_cases a <;> fin_cases b
+    · exact hcor sliceCorner00 (by simp)
+    · exact hcor sliceCorner01 (by simp)
+    · exact hcor sliceCorner10 (by simp)
+    · exact hcor sliceCorner11 (by simp)
+  · intro a
     rw [dot3]
-    fin_cases j <;> simp [ptOf, sliceRow0, sliceRow1, sliceRow2] <;> norm_num
-  · exact interior_of_innerCheck slice_point_check
-  · rw [dot3]; simp [ptOf, slicePoint]; norm_num
-  · rw [Fin.sum_univ_three]
+    fin_cases a <;> simp [ptOf, sliceCorner00, sliceCorner10] <;> norm_num
+  · intro a
+    rw [dot3]
+    fin_cases a <;> simp [ptOf, sliceCorner01, sliceCorner11] <;> norm_num
+  · intro b
+    rw [Fin.sum_univ_three]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     rw [e0, e1, e2]
     simp only [cross_apply]
     ext i
-    fin_cases i <;> simp [ptOf, slicePoint, sliceRow0, sliceRow1, sliceRow2, HS.vec] <;> norm_num
+    fin_cases b <;> fin_cases i <;>
+      simp [ptOf, sliceCorner00, sliceCorner01, sliceRow0, sliceRow1, sliceRow2, HS.vec] <;> norm_num
+  · intro b
+    rw [Fin.sum_univ_three]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    rw [hpt0, hpt1, hpt2, e0, e1, e2]
+    simp only [cross_apply]
+    ext i
+    fin_cases b <;> fin_cases i <;>
+      simp [ptOf, sliceCorner10, sliceCorner11, sliceRowD0, sliceRowD1, sliceRowD2, HS.vec] <;> norm_num
+
+/-- **Proposition 4.4(ii) with its depth.** For every `m ≥ 1` the nine bodies with body 1 cut, together
+with the `m` slabs of equal thickness into which the levels of `45 x - 357 y - 428 z` divide the part
+`65 - 65/256 ≤ 45 x - 357 y - 428 z ≤ 65` of body 1, form a lock of `9 + m` bodies. -/
+theorem lock_nine_slabs (m : ℕ) (hm : 0 < m) :
+    IsLock (Sum.elim (bodies planes9c 9) fun j : Fin m =>
+      slab (bodies planes9 9 1) ![45, -357, -428] 65 (65 / 256 / m) j) := by
+  have hm' : (0 : ℝ) < m := Nat.cast_pos.2 hm
+  refine lock_nine_depth (div_pos (by norm_num) hm') (le_of_eq ?_)
+  rw [mul_div_assoc', mul_comm, mul_div_assoc, div_self hm'.ne', mul_one]
+
+/-- **For every number `m` the nine-body lock with body 1 cut, together with `m` slabs of the part cut
+off, forms a lock of `9 + m` bodies**, for every small enough thickness of the slabs. -/
+theorem lock_nine_add : ∃ e0 : ℝ, 0 < e0 ∧ ∀ e : ℝ, 0 < e → ∀ m : ℕ, m * e ≤ e0 →
+    IsLock (Sum.elim (bodies planes9c 9) fun j : Fin m =>
+      slab (bodies planes9 9 1) ![45, -357, -428] 65 e j) :=
+  ⟨65 / 256, by norm_num, fun _ he _ hme => lock_nine_depth he hme⟩
 
 /-- **For every `n ≥ 8` there is a lock of `n` convex bodies.** -/
 theorem lock_every_n (n : ℕ) (hn : 8 ≤ n) : ∃ B : Fin n → Set V, IsLock B := by
@@ -6056,5 +6287,7 @@ end GF96
 #print axioms GF96.slices
 #print axioms GF96.lock8
 #print axioms GF96.lock9_cut
+#print axioms GF96.lock_nine_depth
+#print axioms GF96.lock_nine_slabs
 #print axioms GF96.lock_nine_add
 #print axioms GF96.lock_every_n

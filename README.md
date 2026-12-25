@@ -69,7 +69,7 @@ No program belongs to the numerical searches for a lock of seven bodies in Secti
 
 ## Lean formalization
 
-The folder `lean` holds the Lean 4 formalization described in the paragraph "Formalization" of Section 8; its `README.md` states what is proved and how to check it.
+The folder `lean` holds the Lean 4 formalization described in the paragraph "Formalization" of Section 8, in eight files; its `README.md` states what is proved and how to check it. Formalized are Theorems A, B, C(a), 4.2 and 5.1, Propositions 2.1, 2.2 and 4.4, parts (i) and (iii) of Proposition 3.2, and the first and the third sentence of Proposition 4.3. Not formalized are Theorem C(b), Corollary 1.2, Proposition 2.3, Example 2.4, parts (ii) and (iv) of Proposition 3.2, the second and the last sentence of Proposition 4.3, Proposition 4.5, and Sections 6 and 7.
 
 ## Exact arithmetic
 
