@@ -119,11 +119,11 @@ Let the certificate have marks $p_k$, normals $N_k$, weights $w_k$, discs $D_k$ 
 
 \emph{($*$) If $v,u$ are vectors with $f_k(q):=N_k\cdot(v+u\times q)\le0$ for all $k$ and all interior points $q$ of $D_k$, then $v=u=0$.}
 
-By the two balances,
+We read $(v,u)$ as one rigid motion of $S$, in which the point $q$ of $S$ has velocity $v+u\times q$. So $f_k(q)$ measures how fast $q$ moves across the plane of $D_k$ into $b_k$, and the hypothesis says that no point of the disc moves into $b_k$. The forces $w_kN_k$ act at the marks $p_k$, and by the two balances their total power in this motion is zero:
 \[
 \sum_kw_kf_k(p_k)=v\cdot\sum_kw_kN_k+u\cdot\sum_kw_k\,p_k\times N_k=0 .
 \]
-All terms are $\le0$ and $w_k>0$, so $f_k(p_k)=0$ for all $k$. The affine function $f_k$ is $\le0$ on the interior of $D_k$ and vanishes at the centre, so it vanishes on the whole plane of $D_k$. Hence its gradient $N_k\times u$ is parallel to $N_k$. It is also orthogonal to $N_k$, so it is $0$, and $u$ is parallel to every $N_k$. As the $N_k$ span $\R^3$, we get $u=0$. Then $N_k\cdot v=0$ for all $k$, and $v=0$.
+All terms are $\le0$ and $w_k>0$, so $f_k(p_k)=0$ for all $k$: at each mark the velocity is parallel to the plane of the disc. Next we look at the other points of the discs, in the same motion $(v,u)$. The affine function $f_k$ is $\le0$ on the interior of $D_k$ and vanishes at the centre, so it vanishes on the whole plane of $D_k$. Hence its gradient $N_k\times u$ is parallel to $N_k$. It is also orthogonal to $N_k$, so it is $0$, and $u$ is parallel to every $N_k$. As the $N_k$ span $\R^3$, we get $u=0$. Then $N_k\cdot v=0$ for all $k$, and $v=0$.
 
 A first-order motion would satisfy the hypothesis of ($*$), so there is none. For the second statement suppose that there are $g_m=(R_m,t_m)\ne\id$ with $g_m\to\id$ and $\inte g_m(S)\cap\inte T=\emptyset$. Fix $k$ and an interior point $q$ of $D_k$. We claim that $N_k\cdot(g_m(q)-q)\le0$ for all large $m$. The body $b_k$ contains the convex hull of $D_k$ and one of its own interior points, and so it contains a half-ball about $q$ on its side of the plane. If $N_k\cdot(g_m(q)-q)>0$ for infinitely many $m$, then for some such $m$ the point $g_m(q)$ is an interior point of $b_k$. As $q\in a_k$ is a limit of interior points of $a_k$, some interior points of $g_m(a_k)$ lie in $\inte b_k$, a contradiction.
 
